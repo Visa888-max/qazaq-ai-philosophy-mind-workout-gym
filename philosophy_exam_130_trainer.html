@@ -1,0 +1,6391 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOPHIA // Офлайн-тренажёр по философии</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root, [data-theme="obsidian"] {
+      --bg-base: #060911;
+      --bg-gradient: radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.14), transparent 42%),
+                     radial-gradient(circle at 82% 85%, rgba(245, 158, 11, 0.12), transparent 45%),
+                     linear-gradient(160deg, #060911 0%, #0b1120 55%, #070b14 100%);
+      --surface: rgba(15, 23, 42, 0.62);
+      --surface-solid: #0f172a;
+      --surface-elevated: rgba(30, 41, 59, 0.72);
+      --surface-hover: rgba(51, 65, 85, 0.55);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.38);
+      --accent-primary: #38bdf8;
+      --accent-primary-glow: rgba(56, 189, 248, 0.35);
+      --accent-gold: #f59e0b;
+      --accent-gold-glow: rgba(245, 158, 11, 0.3);
+      --success: #10b981;
+      --success-bg: rgba(16, 185, 129, 0.14);
+      --success-border: rgba(16, 185, 129, 0.45);
+      --danger: #f43f5e;
+      --danger-bg: rgba(244, 63, 94, 0.14);
+      --danger-border: rgba(244, 63, 94, 0.45);
+      --warn: #fbbf24;
+      --warn-bg: rgba(251, 191, 36, 0.14);
+      --warn-border: rgba(251, 191, 36, 0.4);
+      --particle-rgb: 56, 189, 248;
+      --particle-gold-rgb: 245, 158, 11;
+      --shadow-card: 0 12px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      --shadow-glow: 0 0 28px rgba(56, 189, 248, 0.22);
+    }
+
+    [data-theme="sapphire"] {
+      --bg-base: #070617;
+      --bg-gradient: radial-gradient(circle at 15% 20%, rgba(168, 85, 247, 0.18), transparent 45%),
+                     radial-gradient(circle at 85% 75%, rgba(6, 182, 212, 0.16), transparent 48%),
+                     linear-gradient(155deg, #070617 0%, #110d2e 50%, #09081c 100%);
+      --surface: rgba(22, 18, 54, 0.65);
+      --surface-solid: #161236;
+      --surface-elevated: rgba(38, 31, 84, 0.72);
+      --surface-hover: rgba(59, 49, 122, 0.55);
+      --text-main: #f5f3ff;
+      --text-muted: #c4b5fd;
+      --text-dim: #8b5cf6;
+      --border: rgba(196, 181, 253, 0.18);
+      --border-strong: rgba(168, 85, 247, 0.48);
+      --accent-primary: #a855f7;
+      --accent-primary-glow: rgba(168, 85, 247, 0.38);
+      --accent-gold: #22d3ee;
+      --accent-gold-glow: rgba(34, 211, 238, 0.32);
+      --success: #34d399;
+      --success-bg: rgba(52, 211, 153, 0.15);
+      --success-border: rgba(52, 211, 153, 0.45);
+      --danger: #fb7185;
+      --danger-bg: rgba(251, 113, 133, 0.15);
+      --danger-border: rgba(251, 113, 133, 0.45);
+      --warn: #fcd34d;
+      --warn-bg: rgba(252, 211, 77, 0.14);
+      --warn-border: rgba(252, 211, 77, 0.4);
+      --particle-rgb: 168, 85, 247;
+      --particle-gold-rgb: 34, 211, 238;
+      --shadow-card: 0 12px 36px rgba(4, 2, 20, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      --shadow-glow: 0 0 28px rgba(168, 85, 247, 0.25);
+    }
+
+    [data-theme="marble"] {
+      --bg-base: #f4f1ea;
+      --bg-gradient: radial-gradient(circle at 12% 10%, rgba(14, 116, 144, 0.09), transparent 42%),
+                     radial-gradient(circle at 88% 85%, rgba(180, 83, 9, 0.08), transparent 45%),
+                     linear-gradient(160deg, #f7f4ed 0%, #ebe5d8 100%);
+      --surface: rgba(255, 255, 255, 0.78);
+      --surface-solid: #ffffff;
+      --surface-elevated: rgba(248, 245, 238, 0.9);
+      --surface-hover: rgba(226, 232, 240, 0.75);
+      --text-main: #18202c;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+      --border: rgba(24, 32, 44, 0.12);
+      --border-strong: rgba(14, 116, 144, 0.42);
+      --accent-primary: #0e7490;
+      --accent-primary-glow: rgba(14, 116, 144, 0.2);
+      --accent-gold: #b45309;
+      --accent-gold-glow: rgba(180, 83, 9, 0.18);
+      --success: #047857;
+      --success-bg: rgba(4, 120, 87, 0.1);
+      --success-border: rgba(4, 120, 87, 0.4);
+      --danger: #be123c;
+      --danger-bg: rgba(190, 18, 60, 0.1);
+      --danger-border: rgba(190, 18, 60, 0.4);
+      --warn: #b45309;
+      --warn-bg: rgba(180, 83, 9, 0.1);
+      --warn-border: rgba(180, 83, 9, 0.35);
+      --particle-rgb: 14, 116, 144;
+      --particle-gold-rgb: 180, 83, 9;
+      --shadow-card: 0 10px 30px rgba(24, 32, 44, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      --shadow-glow: 0 0 24px rgba(14, 116, 144, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-base);
+      background-image: var(--bg-gradient);
+      color: var(--text-main);
+      line-height: 1.55;
+      overflow-x: hidden;
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+
+    /* Interactive Neural/Constellation Canvas */
+    #neuralCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 18px 72px;
+    }
+
+    /* Glassmorphism Header */
+    .top-bar {
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px 22px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .top-bar::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent-primary), var(--accent-gold), transparent);
+      opacity: 0.7;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-emblem {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(245, 158, 11, 0.2));
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-glow);
+      flex-shrink: 0;
+    }
+
+    .brand-emblem svg {
+      width: 26px;
+      height: 26px;
+      stroke: var(--accent-primary);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.15;
+      background: linear-gradient(90deg, var(--text-main) 20%, var(--accent-primary) 75%, var(--accent-gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-family: "JetBrains Mono", monospace;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      cursor: pointer;
+      background: var(--surface-elevated);
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      user-select: none;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-primary), #0284c7);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 4px 20px var(--accent-primary-glow);
+    }
+
+    [data-theme="sapphire"] .btn-primary {
+      background: linear-gradient(135deg, #a855f7, #6366f1);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.08);
+      box-shadow: 0 6px 26px var(--accent-primary-glow);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(217, 119, 6, 0.14));
+      border-color: rgba(245, 158, 11, 0.45);
+      color: var(--accent-gold);
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.32), rgba(217, 119, 6, 0.22));
+      box-shadow: 0 0 20px var(--accent-gold-glow);
+    }
+
+    .btn-danger {
+      background: rgba(244, 63, 94, 0.12);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: rgba(244, 63, 94, 0.22);
+    }
+
+    .btn.active-tab {
+      border-color: var(--accent-primary);
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent-primary);
+      box-shadow: inset 0 0 12px rgba(56, 189, 248, 0.15);
+    }
+
+    /* Navigation Tabs */
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    /* Glass Panels */
+    .glass-panel {
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 22px;
+      animation: panelFadeIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes panelFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    /* Hero Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-family: "JetBrains Mono", monospace;
+    }
+
+    .stat-value {
+      font-size: 1.85rem;
+      font-weight: 700;
+      margin: 6px 0 4px;
+      font-family: "JetBrains Mono", monospace;
+      color: var(--text-main);
+    }
+
+    .stat-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Special Modes Strip */
+    .modes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .mode-card {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: all 0.25s ease;
+    }
+
+    .mode-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .mode-card-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .mode-card-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Rules Callout */
+    .rules-banner {
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.12), rgba(245, 158, 11, 0.08));
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    /* Levels Grid */
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      gap: 14px;
+    }
+
+    .level-card {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .level-card.unlocked {
+      border-color: var(--border-strong);
+    }
+
+    .level-card.unlocked:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .level-card.completed {
+      border-color: var(--success-border);
+      background: linear-gradient(160deg, rgba(16, 185, 129, 0.12), var(--surface-elevated));
+    }
+
+    .level-card.locked {
+      opacity: 0.58;
+    }
+
+    .level-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .level-num {
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .badge {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-completed {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+    }
+
+    .badge-unlocked {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent-primary);
+      border: 1px solid var(--border-strong);
+    }
+
+    .badge-locked {
+      background: rgba(148, 163, 184, 0.12);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .level-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Quiz View */
+    .quiz-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    .pill-accent {
+      border-color: var(--border-strong);
+      color: var(--accent-primary);
+    }
+
+    /* Segmented 20-step Progress Bar */
+    .segmented-track {
+      display: grid;
+      grid-template-columns: repeat(20, 1fr);
+      gap: 4px;
+      margin-bottom: 22px;
+    }
+
+    .segment {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .segment.current {
+      background: var(--accent-primary);
+      box-shadow: 0 0 10px var(--accent-primary-glow);
+    }
+
+    .segment.ok {
+      background: var(--success);
+    }
+
+    .segment.err {
+      background: var(--danger);
+    }
+
+    .question-meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .question-text {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.68rem;
+      font-weight: 700;
+      line-height: 1.32;
+      margin: 0 0 22px;
+      color: var(--text-main);
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .option-card {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 18px;
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: var(--text-main);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .option-card:hover:not(:disabled) {
+      border-color: var(--accent-primary);
+      background: var(--surface-hover);
+      transform: translateX(4px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.22);
+    }
+
+    .option-card:disabled {
+      cursor: default;
+    }
+
+    .option-key {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: rgba(148, 163, 184, 0.14);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 700;
+      font-size: 0.85rem;
+      transition: all 0.2s ease;
+    }
+
+    .option-card:hover:not(:disabled) .option-key {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+
+    .option-card.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--text-main);
+      box-shadow: 0 0 22px rgba(16, 185, 129, 0.22);
+    }
+
+    .option-card.correct .option-key {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .option-card.incorrect {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--text-main);
+      animation: shakeError 0.32s ease;
+    }
+
+    .option-card.incorrect .option-key {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .feedback-box {
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      border: 1px solid transparent;
+      animation: panelFadeIn 0.25s ease;
+    }
+
+    .feedback-box.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+
+    .feedback-box.incorrect {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+    }
+
+    .feedback-heading {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .feedback-box.correct .feedback-heading {
+      color: var(--success);
+    }
+
+    .feedback-box.incorrect .feedback-heading {
+      color: var(--danger);
+    }
+
+    .feedback-detail {
+      font-size: 0.94rem;
+      margin: 5px 0;
+      color: var(--text-main);
+    }
+
+    .review-flag {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* Personal Note Box inside Quiz */
+    .note-editor-box {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .note-label {
+      display: block;
+      font-size: 0.8rem;
+      font-family: "JetBrains Mono", monospace;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .note-input {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.9rem;
+      resize: vertical;
+      min-height: 58px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    [data-theme="marble"] .note-input {
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    .note-input:focus {
+      border-color: var(--accent-primary);
+    }
+
+    .quiz-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .kbd-hint {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* Result Banner */
+    .result-banner {
+      padding: 18px 20px;
+      border-radius: 16px;
+      margin-bottom: 20px;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .result-banner.pass {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success);
+    }
+
+    .result-banner.fail {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+    }
+
+    /* Knowledge Base / Search View */
+    .search-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .search-input {
+      flex: 1 1 260px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 15px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px var(--accent-primary-glow);
+    }
+
+    .filter-select {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .kb-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 620px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .kb-item {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+
+    .kb-item-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .kb-q {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+
+    .kb-ans {
+      color: var(--success);
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+    }
+
+    .kb-exp {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    /* Custom Modal Dialog (No native alert/confirm) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(8px);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      background: var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 24px;
+      max-width: 440px;
+      width: 100%;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-title {
+      margin: 0 0 10px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+    }
+
+    .modal-text {
+      margin: 0 0 20px;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-size: 0.88rem;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      z-index: 1000;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 680px) {
+      .top-bar {
+        padding: 14px 16px;
+      }
+      .brand-title {
+        font-size: 1.35rem;
+      }
+      .glass-panel {
+        padding: 16px;
+      }
+      .question-text {
+        font-size: 1.32rem;
+      }
+      .option-card {
+        padding: 13px 14px;
+        font-size: 0.93rem;
+      }
+      .segmented-track {
+        gap: 2px;
+      }
+    }
+  </style>
+</head>
+<body data-theme="obsidian">
+  <!-- Interactive Constellation / Neural Web Canvas -->
+  <canvas id="neuralCanvas"></canvas>
+
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="top-bar">
+      <div class="brand-group">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+            <circle cx="12" cy="12" r="3"></circle>
+            <line x1="12" y1="2" x2="12" y2="9"></line>
+            <line x1="21" y1="17" x2="14.6" y2="13.5"></line>
+            <line x1="3" y1="17" x2="9.4" y2="13.5"></line>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">SOPHIA // Философский тренажёр</h1>
+          <p class="brand-sub">130 вопросов • 7 уровней • Экзаменационная база и нейро-интерфейс</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <button id="btnThemeCycle" class="btn" type="button" title="Переключить визуальную тему">
+          <span>Тема: Обсидиан</span>
+        </button>
+        <button id="btnWebToggle" class="btn" type="button" title="Режим интерактивной паутины">
+          <span>Паутина: Вкл</span>
+        </button>
+        <button id="btnExportJson" class="btn" type="button">Экспорт JSON</button>
+        <button id="btnImportJson" class="btn" type="button">Импорт JSON</button>
+        <input id="importFileInput" type="file" accept=".json,application/json" class="hidden" />
+        <button id="btnResetProgress" class="btn btn-danger" type="button">Сброс</button>
+      </div>
+    </header>
+
+    <!-- NAVIGATION TABS -->
+    <nav class="nav-strip" aria-label="Разделы приложения">
+      <button id="tabDashboard" class="btn active-tab" type="button">Панель уровней</button>
+      <button id="tabKnowledgeBase" class="btn" type="button">База знаний и поиск (130)</button>
+    </nav>
+
+    <!-- DASHBOARD VIEW -->
+    <main id="dashboardView">
+      <div class="stats-grid" id="statsGrid"></div>
+
+      <div class="modes-grid">
+        <div class="mode-card">
+          <div>
+            <div class="mode-card-title">
+              <span style="color: var(--accent-primary);">⚡</span> Блиц-марафон (20 случайных)
+            </div>
+            <div class="mode-card-desc">
+              Свободная тренировка на 20 случайных вопросов из всей экзаменационной базы (1–130) без блокировки уровней.
+            </div>
+          </div>
+          <div>
+            <button id="btnStartMarathon" class="btn btn-primary" type="button">Запустить блиц</button>
+          </div>
+        </div>
+
+        <div class="mode-card">
+          <div>
+            <div class="mode-card-title">
+              <span style="color: var(--accent-gold);">🎯</span> Работа над ошибками
+            </div>
+            <div class="mode-card-desc" id="mistakesModeDesc">
+              Автоматический тренажёр по вопросам, в которых ранее были допущены ошибки.
+            </div>
+          </div>
+          <div>
+            <button id="btnStartMistakes" class="btn btn-gold" type="button">Повторить ошибки (0)</button>
+          </div>
+        </div>
+      </div>
+
+      <section class="glass-panel">
+        <div class="section-header">
+          <h2 class="section-title">Уровни подготовки (6 × 20 + 1 × 10 вопросов)</h2>
+        </div>
+        <div class="rules-banner">
+          <span style="font-size: 1.2rem;">◈</span>
+          <div>
+            <strong>Правило идеального прохождения:</strong> каждый уровень содержит <strong>20 вопросов</strong>. Для завершения уровня и открытия следующего необходимо дать <strong>20 верных ответов за одну попытку</strong>. При каждом запуске порядок вопросов и вариантов ответа перемешивается, а исходный язык сохраняется без изменений.
+          </div>
+        </div>
+        <div class="levels-grid" id="levelsGrid"></div>
+      </section>
+    </main>
+
+    <!-- KNOWLEDGE BASE / SEARCH VIEW -->
+    <section id="knowledgeBaseView" class="glass-panel hidden">
+      <div class="section-header">
+        <h2 class="section-title">База знаний и философский справочник</h2>
+        <span class="pill" id="kbCountBadge">Показано: 130</span>
+      </div>
+      <div class="search-controls">
+        <input id="kbSearchInput" class="search-input" type="search" placeholder="Поиск по вопросу, философу, термину или пояснению..." />
+        <select id="kbLevelFilter" class="filter-select" aria-label="Фильтр по уровню">
+          <option value="all">Все уровни (1–7)</option>
+        </select>
+        <select id="kbStatusFilter" class="filter-select" aria-label="Фильтр по статусу">
+          <option value="all">Все вопросы</option>
+          <option value="mistakes">Только с ошибками</option>
+          <option value="notes">С моими заметками</option>
+        </select>
+      </div>
+      <div class="kb-list" id="kbList"></div>
+    </section>
+
+    <!-- QUIZ VIEW -->
+    <section id="quizView" class="glass-panel hidden">
+      <div class="quiz-topbar">
+        <div class="pills-row">
+          <span class="pill pill-accent" id="quizLevelBadge">Уровень 1</span>
+          <span class="pill" id="quizProgressBadge">Вопрос 1 из 20</span>
+          <span class="pill" id="quizAttemptBadge">Попытка №1</span>
+          <span class="pill" id="quizScoreBadge">Верно: 0</span>
+        </div>
+        <button id="btnAbortToDashboard" class="btn" type="button">Выйти на панель</button>
+      </div>
+
+      <div class="segmented-track" id="segmentedTrack"></div>
+
+      <div class="question-meta-line">
+        <span id="questionOrigNum">Вопрос №1</span>
+        <span id="questionStreakInfo">Серия без ошибок: 0</span>
+      </div>
+
+      <h2 class="question-text" id="questionText"></h2>
+
+      <div class="options-list" id="optionsList"></div>
+
+      <div class="feedback-box hidden" id="feedbackBox"></div>
+
+      <div class="quiz-footer">
+        <span class="kbd-hint">Клавиши: [1–5] или [A–E] — выбор ответа • [Enter] — далее</span>
+        <button id="btnNextQuestion" class="btn btn-primary hidden" type="button">Следующий вопрос</button>
+      </div>
+    </section>
+
+    <!-- RESULT VIEW -->
+    <section id="resultView" class="glass-panel hidden">
+      <div class="section-header">
+        <h2 class="section-title" id="resultTitle">Итоги попытки</h2>
+      </div>
+      <div id="resultBanner" class="result-banner"></div>
+      <div class="stats-grid" id="resultSummaryGrid"></div>
+      <div class="quiz-footer" style="justify-content: flex-start;">
+        <button id="btnRepeatLevel" class="btn" type="button">Повторить попытку</button>
+        <button id="btnNextLevel" class="btn btn-primary hidden" type="button">Следующий уровень</button>
+        <button id="btnBackToDashboardFromResult" class="btn" type="button">На панель уровней</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- CUSTOM CONFIRM MODAL -->
+  <div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <h3 class="modal-title" id="modalTitle">Подтверждение действия</h3>
+      <p class="modal-text" id="modalText">Вы уверены?</p>
+      <div class="modal-actions">
+        <button id="modalCancelBtn" class="btn" type="button">Отмена</button>
+        <button id="modalConfirmBtn" class="btn btn-danger" type="button">Подтвердить</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const QUESTIONS = [
+  {
+    "id": "q_001",
+    "number": 1,
+    "level": 1,
+    "text": "Академическая честность в изучении философии:",
+    "options": [
+      {
+        "key": "a",
+        "text": "это самостоятельное, ответственное и честное, без присвоения чужих заслуг, изучение предмета"
+      },
+      {
+        "key": "b",
+        "text": "это свободный обмен мнениями и идеями"
+      },
+      {
+        "key": "c",
+        "text": "это призыв к отказу от механического заучивания"
+      },
+      {
+        "key": "d",
+        "text": "это  выполнение индивидуальной работы совместно с другими людьми"
+      },
+      {
+        "key": "e",
+        "text": "означает свободу самовыражения без всяких запретов"
+      }
+    ],
+    "correctKey": "a",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Академическая честность предполагает самостоятельное, добросовестное и честное освоение дисциплины без плагиата и присвоения чужих результатов."
+  },
+  {
+    "id": "q_002",
+    "number": 2,
+    "level": 1,
+    "text": "Роль искусственного интеллекта при изучении философии :",
+    "options": [
+      {
+        "key": "a",
+        "text": "ИИ полностью  выполняет роль преподавателя"
+      },
+      {
+        "key": "b",
+        "text": "ИИ –помощник при обучении как для студента, так и преподавателя"
+      },
+      {
+        "key": "c",
+        "text": "ИИ выполняет задания для студентов без их участия"
+      },
+      {
+        "key": "d",
+        "text": "ИИ- это персональный учитель  философии для студента"
+      },
+      {
+        "key": "e",
+        "text": "ИИ –адаптивная платформа, заменяющая сложный материал на простой для удобства изучения."
+      }
+    ],
+    "correctKey": "b",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "В образовательном процессе ИИ служит вспомогательным инструментом для студента и преподавателя, не заменяя самостоятельное критическое мышление."
+  },
+  {
+    "id": "q_003",
+    "number": 3,
+    "level": 1,
+    "text": "Инклюзия в изучении философии:",
+    "options": [
+      {
+        "key": "a",
+        "text": "индивидуальное обучение философии студентов с особенностями личностного развития"
+      },
+      {
+        "key": "b",
+        "text": "создание доступной среды обучения для каждого студента, независимо от его физических, языковых или социальных особенностей через гибкие философские  программы"
+      },
+      {
+        "key": "c",
+        "text": "изоляция студента с особенностями в развитии от общей группы для удобства его адаптации  к  философскому обучению"
+      },
+      {
+        "key": "d",
+        "text": "разные права и разные возможности обучения философии для разных студентов"
+      },
+      {
+        "key": "e",
+        "text": "адаптация студентов под жесткие стандарты обучения по Типовой программе философии"
+      }
+    ],
+    "correctKey": "b",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Инклюзия означает создание равной и доступной образовательной среды для каждого обучающегося с учётом его особенностей."
+  },
+  {
+    "id": "q_004",
+    "number": 4,
+    "level": 1,
+    "text": "Наиболее полное определение предмета философии:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Предметом философии является мир"
+      },
+      {
+        "key": "b",
+        "text": "Предметом философии является мышление"
+      },
+      {
+        "key": "c",
+        "text": "Предметом философии является отношение «человек – мир»"
+      },
+      {
+        "key": "d",
+        "text": "Предметом философии является бытие"
+      },
+      {
+        "key": "e",
+        "text": "Предметом философии является человек"
+      }
+    ],
+    "correctKey": "c",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Наиболее широкое определение предмета философии — всеобщие закономерности и целостная система отношений «человек — мир»."
+  },
+  {
+    "id": "q_005",
+    "number": 5,
+    "level": 1,
+    "text": "Термин «философия» означает:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Любовь к спокойной жизни"
+      },
+      {
+        "key": "b",
+        "text": "Любовь к мудрости"
+      },
+      {
+        "key": "c",
+        "text": "Стремление к взаимопониманию"
+      },
+      {
+        "key": "d",
+        "text": "Знание о многом"
+      },
+      {
+        "key": "e",
+        "text": "Осведомленность в государственных делах"
+      }
+    ],
+    "correctKey": "b",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "От древнегреческих «phileo» (любовь) и «sophia» (мудрость) — «любовь к мудрости»."
+  },
+  {
+    "id": "q_006",
+    "number": 6,
+    "level": 1,
+    "text": "Термин «философия» первым употребил:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Пифагор"
+      },
+      {
+        "key": "b",
+        "text": "Аль-Фараби"
+      },
+      {
+        "key": "c",
+        "text": "Фалес"
+      },
+      {
+        "key": "d",
+        "text": "Декарт"
+      },
+      {
+        "key": "e",
+        "text": "Аристотель"
+      }
+    ],
+    "correctKey": "a",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "По античной традиции, первым назвал себя «философом» (любящим мудрость) Пифагор."
+  },
+  {
+    "id": "q_007",
+    "number": 7,
+    "level": 1,
+    "text": "Главная проблема философии Абая",
+    "options": [
+      {
+        "key": "a",
+        "text": "жизнь"
+      },
+      {
+        "key": "b",
+        "text": "вера"
+      },
+      {
+        "key": "c",
+        "text": "человек"
+      },
+      {
+        "key": "d",
+        "text": "знание"
+      },
+      {
+        "key": "e",
+        "text": "воля"
+      }
+    ],
+    "correctKey": "c",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "В центре философских размышлений Абая Кунанбаева находится человек, его нравственное и духовное совершенствование."
+  },
+  {
+    "id": "q_008",
+    "number": 8,
+    "level": 1,
+    "text": "Идея Абая о «целостной личности» означает:",
+    "options": [
+      {
+        "key": "a",
+        "text": "человечность и сострадание"
+      },
+      {
+        "key": "b",
+        "text": "гармонию ума, силы и сердца человека"
+      },
+      {
+        "key": "c",
+        "text": "разум и просвещение человека"
+      },
+      {
+        "key": "d",
+        "text": "сильный характер"
+      },
+      {
+        "key": "e",
+        "text": "силу духа человека"
+      }
+    ],
+    "correctKey": "a",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Концепция «толық адам» (целостного человека) у Абая строится на единстве ума (ақыл), силы/воли (қайрат) и милосердного сердца (жүрек)."
+  },
+  {
+    "id": "q_009",
+    "number": 9,
+    "level": 1,
+    "text": "Главные политические идеи и призывы Бухар жырау.",
+    "options": [
+      {
+        "key": "a",
+        "text": "призывы к победе над врагами ханства"
+      },
+      {
+        "key": "b",
+        "text": "поиск лучших земель для казахов"
+      },
+      {
+        "key": "c",
+        "text": "создание казахской  государственности"
+      },
+      {
+        "key": "d",
+        "text": "единство всех подданных хана Аблая"
+      },
+      {
+        "key": "e",
+        "text": "идеи родового и  племенного единства казахов"
+      }
+    ],
+    "correctKey": "a",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Бухар жырау выступал за сплочение народа и единство всех подданных вокруг хана Абылая для сохранения целостности страны."
+  },
+  {
+    "id": "q_010",
+    "number": 10,
+    "level": 1,
+    "text": "Легенда о Жер Уюк принадлежит:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Абаю"
+      },
+      {
+        "key": "b",
+        "text": "Бухар жырау"
+      },
+      {
+        "key": "c",
+        "text": "Шакариму"
+      },
+      {
+        "key": "d",
+        "text": "Казтуган жырау"
+      },
+      {
+        "key": "e",
+        "text": "Асан Қайғы"
+      }
+    ],
+    "correctKey": "c",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Предание о поисках обетованной земли Жерұйық (Жер Уюк) связано с именем философа-мыслителя Асана Кайгы."
+  },
+  {
+    "id": "q_011",
+    "number": 11,
+    "level": 1,
+    "text": "Глубокий философских вывод Шакарима заключается в следующем:",
+    "options": [
+      {
+        "key": "a",
+        "text": "человек живёт только физически, если он теряет честь"
+      },
+      {
+        "key": "b",
+        "text": "человека возвышает труд"
+      },
+      {
+        "key": "c",
+        "text": "духовная сущность  личности разрушается, если он теряет стыд"
+      },
+      {
+        "key": "d",
+        "text": "человека делает ценным его религиозная  вера"
+      },
+      {
+        "key": "e",
+        "text": "потеря совести приводит к ослаблению духовной сущности человека"
+      }
+    ],
+    "correctKey": "e",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Шакарим Кудайбердиев считал совесть («ұждан») главной опорой человечности и бессмертной духовной сущности."
+  },
+  {
+    "id": "q_012",
+    "number": 12,
+    "level": 1,
+    "text": "Выдающийся мыслитель тюркского мира, автор произведения «Кутадгу билик»",
+    "options": [
+      {
+        "key": "a",
+        "text": "Коркыт ата"
+      },
+      {
+        "key": "b",
+        "text": "Жусуп Баласагуни"
+      },
+      {
+        "key": "c",
+        "text": "Ходжа Ахмет Ясави"
+      },
+      {
+        "key": "d",
+        "text": "Махмуд Кашкари"
+      },
+      {
+        "key": "e",
+        "text": "Асан Қайғы"
+      }
+    ],
+    "correctKey": "b",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Поэму-трактат «Кутадгу билик» («Благодатное знание») написал Жусуп Баласагуни."
+  },
+  {
+    "id": "q_013",
+    "number": 13,
+    "level": 1,
+    "text": "Важная философская идея  наследия Махмуда Кашкари",
+    "options": [
+      {
+        "key": "a",
+        "text": "идея мира и согласия"
+      },
+      {
+        "key": "b",
+        "text": "сила народа- в его людях"
+      },
+      {
+        "key": "c",
+        "text": "мировоззрение народа живет в его морали"
+      },
+      {
+        "key": "d",
+        "text": "язык является хранителем памяти и духовной сущности народа."
+      },
+      {
+        "key": "e",
+        "text": "суть государства в его культуре"
+      }
+    ],
+    "correctKey": "b",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "В труде «Дивани лугат ат-тюрк» Махмуд Кашкари подчёркивает роль языка как носителя духовной культуры и памяти народа."
+  },
+  {
+    "id": "q_014",
+    "number": 14,
+    "level": 1,
+    "text": "В чем Абай видел причины недостатков общества?",
+    "options": [
+      {
+        "key": "a",
+        "text": "невежестве, лени и духовной слабости самого человека"
+      },
+      {
+        "key": "b",
+        "text": "в природных условиях"
+      },
+      {
+        "key": "c",
+        "text": "в человеческом характере"
+      },
+      {
+        "key": "d",
+        "text": "в религии"
+      },
+      {
+        "key": "e",
+        "text": "во внешних обстоятельствах"
+      }
+    ],
+    "correctKey": "d",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Абай связывал социальные пороки прежде всего с невежеством, ленью и нравственной неразвитостью людей."
+  },
+  {
+    "id": "q_015",
+    "number": 15,
+    "level": 1,
+    "text": "Автор произведения «Дивани Лугат ат-Турк»",
+    "options": [
+      {
+        "key": "a",
+        "text": "Ходжа Ахмет Ясави"
+      },
+      {
+        "key": "b",
+        "text": "Коркыт ата"
+      },
+      {
+        "key": "c",
+        "text": "Аль Фараби"
+      },
+      {
+        "key": "d",
+        "text": "Махмуд Кашкари"
+      },
+      {
+        "key": "e",
+        "text": "Асан Қайғы"
+      }
+    ],
+    "correctKey": "d",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "«Дивани лугат ат-тюрк» («Словарь тюркских наречий») создал Махмуд Кашкари."
+  },
+  {
+    "id": "q_016",
+    "number": 16,
+    "level": 1,
+    "text": "Произведение«Китаб-и дэдэм Коркыт» - «Книга моего деда Коркыта»:",
+    "options": [
+      {
+        "key": "a",
+        "text": "выдающееся произведение казахских жырау"
+      },
+      {
+        "key": "b",
+        "text": "знаменитый философский труд современников о Коркыт ата"
+      },
+      {
+        "key": "c",
+        "text": "выдающийся литературный памятник средневековых огузских племен"
+      },
+      {
+        "key": "d",
+        "text": "известная притча тюркских племен"
+      },
+      {
+        "key": "e",
+        "text": "известная поэма тюрков"
+      }
+    ],
+    "correctKey": "a",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "«Китаб-и дедем Коркут» — выдающийся эпический и литературный памятник огузских племён."
+  },
+  {
+    "id": "q_017",
+    "number": 17,
+    "level": 1,
+    "text": "Основа тюркского мировоззрения:",
+    "options": [
+      {
+        "key": "a",
+        "text": "гармония с природой, обществом и духовными ценностями предков"
+      },
+      {
+        "key": "b",
+        "text": "моральное очищение и святость веры"
+      },
+      {
+        "key": "c",
+        "text": "разум и просвещение человека и общества"
+      },
+      {
+        "key": "d",
+        "text": "автономия и свобода человека"
+      },
+      {
+        "key": "e",
+        "text": "призыв к единению тюркских народов"
+      }
+    ],
+    "correctKey": "d",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Тюркское мировоззрение основывается на гармонии человека с природой, социумом и почитании духовного наследия предков."
+  },
+  {
+    "id": "q_018",
+    "number": 18,
+    "level": 1,
+    "text": "Основы суфийского мировоззрения в тюркском пространстве заложил:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Махмуд Кашкари"
+      },
+      {
+        "key": "b",
+        "text": "Коркыт ата"
+      },
+      {
+        "key": "c",
+        "text": "Ходжа Ахмет Ясави"
+      },
+      {
+        "key": "d",
+        "text": "Жусуп Баласагуни"
+      },
+      {
+        "key": "e",
+        "text": "Бухар жырау"
+      }
+    ],
+    "correctKey": "d",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Основоположником тюркской суфийской традиции является Ходжа Ахмет Ясави."
+  },
+  {
+    "id": "q_019",
+    "number": 19,
+    "level": 1,
+    "text": "В чем ценность философии Шакарима?",
+    "options": [
+      {
+        "key": "a",
+        "text": "его философия направлена на  внутренний духовный выбор человека"
+      },
+      {
+        "key": "b",
+        "text": "его философия призывает к свободе воли"
+      },
+      {
+        "key": "c",
+        "text": "его философия призывает к вере"
+      },
+      {
+        "key": "d",
+        "text": "его философия  интерпретирует мораль как внешнее требование"
+      },
+      {
+        "key": "e",
+        "text": "его философия направлена на ограничение всех  желаний"
+      }
+    ],
+    "correctKey": "c",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Философия Шакарима обращена к внутреннему нравственному выбору, совести и духовному самосовершенствованию личности."
+  },
+  {
+    "id": "q_020",
+    "number": 20,
+    "level": 1,
+    "text": "Кому принадлежат слова «Беречь душу- значит совершать поступки по совести»?",
+    "options": [
+      {
+        "key": "a",
+        "text": "Махмуду Кашгари"
+      },
+      {
+        "key": "b",
+        "text": "Шакариму Кудайбердиеву"
+      },
+      {
+        "key": "c",
+        "text": "Абаю кунанбаеву <variant>"
+      },
+      {
+        "key": "d",
+        "text": "Ыбраю Алтынсарину"
+      },
+      {
+        "key": "e",
+        "text": "Аль Фараби"
+      }
+    ],
+    "correctKey": "e",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Учение о совести («ұждан») как хранительнице души принадлежит Шакариму Кудайбердиеву."
+  },
+  {
+    "id": "q_021",
+    "number": 21,
+    "level": 2,
+    "text": "Искусственный интеллект как область науки и технологий означает что:",
+    "options": [
+      {
+        "key": "a",
+        "text": "ИИ- это технологии, которые выполняют только конкретно поставленные задачи"
+      },
+      {
+        "key": "b",
+        "text": "ИИ-  это сверхразум, превосходящий возможности всего человечества"
+      },
+      {
+        "key": "c",
+        "text": "ИИ имеет ограничения по сферам применения"
+      },
+      {
+        "key": "d",
+        "text": "ИИ обрабатывает и генерирует  информацию через свои взаимосвязанные узлы"
+      },
+      {
+        "key": "e",
+        "text": "ИИ блокирует большие массивы данных"
+      }
+    ],
+    "correctKey": "b",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Инклюзивное образование предполагает полноценное включение всех обучающихся, независимо от их особенностей, в единый образовательный процесс."
+  },
+  {
+    "id": "q_022",
+    "number": 22,
+    "level": 2,
+    "text": "Движение, согласно Шакариму:",
+    "options": [
+      {
+        "key": "a",
+        "text": "это изменения в обществе"
+      },
+      {
+        "key": "b",
+        "text": "это творчество Аллаха"
+      },
+      {
+        "key": "c",
+        "text": "это стремления и порывы  души"
+      },
+      {
+        "key": "d",
+        "text": "это изменение вообще"
+      },
+      {
+        "key": "e",
+        "text": "это развитие  Мирового разума"
+      }
+    ],
+    "correctKey": "d",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Современные нейросетевые системы ИИ обрабатывают и генерируют информацию посредством взаимосвязанных вычислительных узлов."
+  },
+  {
+    "id": "q_023",
+    "number": 23,
+    "level": 2,
+    "text": "Суждение «Удивление побуждает людей философствовать» принадлежит:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Платону"
+      },
+      {
+        "key": "b",
+        "text": "Сократу"
+      },
+      {
+        "key": "c",
+        "text": "Пифагору"
+      },
+      {
+        "key": "d",
+        "text": "Аристотелю"
+      },
+      {
+        "key": "e",
+        "text": "Декарту"
+      }
+    ],
+    "correctKey": "d",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Согласно Шакариму, внутреннее движение связано со стремлениями и духовными порывами души."
+  },
+  {
+    "id": "q_024",
+    "number": 24,
+    "level": 2,
+    "text": "Философия возникла в:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Древней Индии в 6 веке до н.э."
+      },
+      {
+        "key": "b",
+        "text": "Древнем Китае в 7 веке до н.э."
+      },
+      {
+        "key": "c",
+        "text": "Древней Греции в 5 веке до н.э."
+      },
+      {
+        "key": "d",
+        "text": "Древнем Египте в 8 веке до н.э."
+      },
+      {
+        "key": "e",
+        "text": "Древней Греции, Древней Индии и Древнем Китае в 7-6 веках до н.э."
+      }
+    ],
+    "correctKey": "d",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "В «Метафизике» Аристотель отмечает, что именно удивление побудило людей впервые философствовать."
+  },
+  {
+    "id": "q_025",
+    "number": 25,
+    "level": 2,
+    "text": "«Вечный» философский вопрос:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Что такое индивид"
+      },
+      {
+        "key": "b",
+        "text": "Что означает глобализация"
+      },
+      {
+        "key": "c",
+        "text": "Проблемы экологии"
+      },
+      {
+        "key": "d",
+        "text": "Роль культуры в жизни общества"
+      },
+      {
+        "key": "e",
+        "text": "В чем смысл жизни человека"
+      }
+    ],
+    "correctKey": "b",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "В данном тестовом варианте правильным ключом отмечен пункт с категорией «Актуальность» (действительность/энтелехия — одно из ключевых значений бытия в «Метафизике» Аристотеля)."
+  },
+  {
+    "id": "q_026",
+    "number": 26,
+    "level": 2,
+    "text": "В чем сходство философии и религии:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Основывается на вере"
+      },
+      {
+        "key": "b",
+        "text": "Научно объясняют мир"
+      },
+      {
+        "key": "c",
+        "text": "Основывается на вере в бога"
+      },
+      {
+        "key": "d",
+        "text": "Являются типами мировоззрения"
+      },
+      {
+        "key": "e",
+        "text": "Используют эмпирические методы познания"
+      }
+    ],
+    "correctKey": "a",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Три классических очага возникновения философии (Древняя Греция, Древняя Индия и Древний Китай) оформились в VII–VI вв. до н.э."
+  },
+  {
+    "id": "q_027",
+    "number": 27,
+    "level": 2,
+    "text": "Философия познает и объясняет мир при помощи:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Логических доказательств"
+      },
+      {
+        "key": "b",
+        "text": "Ссылаясь на интуицию"
+      },
+      {
+        "key": "c",
+        "text": "Чувства"
+      },
+      {
+        "key": "d",
+        "text": "Ссылаясь на бога"
+      },
+      {
+        "key": "e",
+        "text": "Опираясь на мифы"
+      }
+    ],
+    "correctKey": "b",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Понятие естественной/природной теологии («theologia naturalis») в христианской мысли закрепил Аврелий Августин."
+  },
+  {
+    "id": "q_028",
+    "number": 28,
+    "level": 2,
+    "text": "Мировоззрение это:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Знания о мире"
+      },
+      {
+        "key": "b",
+        "text": "Практический опыт человека"
+      },
+      {
+        "key": "c",
+        "text": "Совокупность взглядов, оценок, норм и установок человека по отношению к миру"
+      },
+      {
+        "key": "d",
+        "text": "Мировоззрение"
+      },
+      {
+        "key": "e",
+        "text": "Знания о жизни"
+      }
+    ],
+    "correctKey": "d",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Вопрос о смысле человеческой жизни относится к фундаментальным «вечным» вопросам философии."
+  },
+  {
+    "id": "q_029",
+    "number": 29,
+    "level": 2,
+    "text": "В чем заключается методологическая функция философии:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Наука о сознании"
+      },
+      {
+        "key": "b",
+        "text": "Наука наук"
+      },
+      {
+        "key": "c",
+        "text": "Наука о бессознательном"
+      },
+      {
+        "key": "d",
+        "text": "Наука о мышлении"
+      },
+      {
+        "key": "e",
+        "text": "Выполняет роль метода для наук"
+      }
+    ],
+    "correctKey": "e",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "И философия, и религия представляют собой исторические типы мировоззрения."
+  },
+  {
+    "id": "q_030",
+    "number": 30,
+    "level": 2,
+    "text": "Как соотносятся между собой философия и мировоззрение:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Мировоззрение – часть философии"
+      },
+      {
+        "key": "b",
+        "text": "Философия – часть мировоззрения"
+      },
+      {
+        "key": "c",
+        "text": "Философия – теоретическая основа мировоззрения"
+      },
+      {
+        "key": "d",
+        "text": "Основную роль в формировании мировоззрения играют специальный научные знания, философия – вспомогательную"
+      },
+      {
+        "key": "e",
+        "text": "Философия – есть мировоззрение"
+      }
+    ],
+    "correctKey": "b",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Философия опирается на рационально-теоретическое осмысление и логическую аргументацию."
+  },
+  {
+    "id": "q_031",
+    "number": 31,
+    "level": 2,
+    "text": "Правильное философское положение:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Природа – это только географическая среда"
+      },
+      {
+        "key": "b",
+        "text": "Природа – это вся Вселенная"
+      },
+      {
+        "key": "c",
+        "text": "Природа – это среда обитания человечества"
+      },
+      {
+        "key": "d",
+        "text": "Природа – это материя"
+      },
+      {
+        "key": "e",
+        "text": "Природа включает в себя биосферу Земли"
+      }
+    ],
+    "correctKey": "e",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Мировоззрение — целостная система взглядов, оценок, норм и жизненных установок человека по отношению к миру и самому себе."
+  },
+  {
+    "id": "q_032",
+    "number": 32,
+    "level": 2,
+    "text": "К неортодоксальной школе философии в Древней Индии относится:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Миманса"
+      },
+      {
+        "key": "b",
+        "text": "Йога"
+      },
+      {
+        "key": "c",
+        "text": "Ньяя"
+      },
+      {
+        "key": "d",
+        "text": "Вайшешика"
+      },
+      {
+        "key": "e",
+        "text": "Буддизм"
+      }
+    ],
+    "correctKey": "b",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Методологическая функция состоит в разработке общих принципов и методов познания для частных наук."
+  },
+  {
+    "id": "q_033",
+    "number": 33,
+    "level": 2,
+    "text": "Философская проблематика доминировала в:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Брахманах"
+      },
+      {
+        "key": "b",
+        "text": "Упанишадах"
+      },
+      {
+        "key": "c",
+        "text": "Трипитака"
+      },
+      {
+        "key": "d",
+        "text": "Ригведах"
+      },
+      {
+        "key": "e",
+        "text": "Араньяках"
+      }
+    ],
+    "correctKey": "a",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Философия является теоретически оформленным ядром и рациональной основой мировоззрения."
+  },
+  {
+    "id": "q_034",
+    "number": 34,
+    "level": 2,
+    "text": "Закон, диктующий постоянное включение в круговорот перерождений и детерминирующий будущее рождение, которое является результатом всех деяний предшествующих жизней называется:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Сансара"
+      },
+      {
+        "key": "b",
+        "text": "Атман"
+      },
+      {
+        "key": "c",
+        "text": "Брахман"
+      },
+      {
+        "key": "d",
+        "text": "Нирвана"
+      },
+      {
+        "key": "e",
+        "text": "Карма"
+      }
+    ],
+    "correctKey": "e",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "В широком философском смысле природа охватывает весь материальный мир — всю Вселенную во всём многообразии её форм."
+  },
+  {
+    "id": "q_035",
+    "number": 35,
+    "level": 2,
+    "text": "Школа древнеиндийской философии, отрицавшая существование загробной жизни, высших сил, закона кармы и сансары:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Буддизм"
+      },
+      {
+        "key": "b",
+        "text": "Джайнизм"
+      },
+      {
+        "key": "c",
+        "text": "Ньяя"
+      },
+      {
+        "key": "d",
+        "text": "Чарвака – локаята"
+      },
+      {
+        "key": "e",
+        "text": "Йога"
+      }
+    ],
+    "correctKey": "a",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Буддизм (вместе с джайнизмом и чарвакой) относится к неортодоксальным школам (настика), не признающим авторитет Вед."
+  },
+  {
+    "id": "q_036",
+    "number": 36,
+    "level": 2,
+    "text": "Даосизм относится к философской традиции:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Американской"
+      },
+      {
+        "key": "b",
+        "text": "Западноевропейской"
+      },
+      {
+        "key": "c",
+        "text": "Мировой"
+      },
+      {
+        "key": "d",
+        "text": "Восточной"
+      },
+      {
+        "key": "e",
+        "text": "Китайской национальной"
+      }
+    ],
+    "correctKey": "e",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Упанишады (Веданта) — завершающая часть ведийского корпуса, где преобладает философское осмысление бытия и сознания."
+  },
+  {
+    "id": "q_037",
+    "number": 37,
+    "level": 2,
+    "text": "Философское учение Древнего Китая, основанное на идее гармонии человека с социумом посредством соблюдения определенных правил, ритуалов, почитания традиций:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Конфуцианство"
+      },
+      {
+        "key": "b",
+        "text": "Моизм"
+      },
+      {
+        "key": "c",
+        "text": "Легизм"
+      },
+      {
+        "key": "d",
+        "text": "Даосизм"
+      },
+      {
+        "key": "e",
+        "text": "Буддизм"
+      }
+    ],
+    "correctKey": "a",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Карма — вселенский нравственно-причинный закон воздаяния, определяющий характер будущих перерождений."
+  },
+  {
+    "id": "q_038",
+    "number": 38,
+    "level": 2,
+    "text": "Естественный закон самих вещей, который вместе с субстанцией ци составляет основу мира в философии Лао-цзы:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Ян"
+      },
+      {
+        "key": "b",
+        "text": "Дао"
+      },
+      {
+        "key": "c",
+        "text": "Жэнь"
+      },
+      {
+        "key": "d",
+        "text": "Сяо"
+      },
+      {
+        "key": "e",
+        "text": "Инь"
+      }
+    ],
+    "correctKey": "b",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Чарвака-локаята — материалистическая школа Древней Индии, отрицавшая душу, карму, сансару и богов."
+  },
+  {
+    "id": "q_039",
+    "number": 39,
+    "level": 2,
+    "text": "Основателем даосизма является:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Кун Фу-цзы"
+      },
+      {
+        "key": "b",
+        "text": "Лао-цзы"
+      },
+      {
+        "key": "c",
+        "text": "Мэн-цзы"
+      },
+      {
+        "key": "d",
+        "text": "Дао"
+      },
+      {
+        "key": "e",
+        "text": "Гаутама"
+      }
+    ],
+    "correctKey": "b",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Даосизм принадлежит к восточной (древнекитайской) философской традиции."
+  },
+  {
+    "id": "q_040",
+    "number": 40,
+    "level": 2,
+    "text": "К какой философской системе принадлежит высказывание: «Жизнь человека –страдание, выход – в достижении нирваны»:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Сяо-жень"
+      },
+      {
+        "key": "b",
+        "text": "Джайнизм"
+      },
+      {
+        "key": "c",
+        "text": "Буддизм"
+      },
+      {
+        "key": "d",
+        "text": "Даосизм"
+      },
+      {
+        "key": "e",
+        "text": "Чарвака-локаята"
+      }
+    ],
+    "correctKey": "d",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Конфуцианство опирается на нормы ритуала («ли»), человеколюбие («жэнь») и уважение к традициям предков."
+  },
+  {
+    "id": "q_041",
+    "number": 41,
+    "level": 3,
+    "text": "Милетская школа получила свое наименование от:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Имени философа"
+      },
+      {
+        "key": "b",
+        "text": "Имени основателя"
+      },
+      {
+        "key": "c",
+        "text": "Названия города"
+      },
+      {
+        "key": "d",
+        "text": "Слова миля"
+      },
+      {
+        "key": "e",
+        "text": "Названия созвездия"
+      }
+    ],
+    "correctKey": "a",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "В даосизме Дао — всеобщий естественный закон и путь развития всех вещей."
+  },
+  {
+    "id": "q_042",
+    "number": 42,
+    "level": 3,
+    "text": "Видным представителем старших софистов являлся:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Протагор"
+      },
+      {
+        "key": "b",
+        "text": "Фалес"
+      },
+      {
+        "key": "c",
+        "text": "Пифагор"
+      },
+      {
+        "key": "d",
+        "text": "Аристотель"
+      },
+      {
+        "key": "e",
+        "text": "Сократ"
+      }
+    ],
+    "correctKey": "c",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Основателем даосизма считается древнекитайский мудрец Лао-цзы."
+  },
+  {
+    "id": "q_043",
+    "number": 43,
+    "level": 3,
+    "text": "Высказывание «Человек есть мера всех вещей, существующих, что они существуют, и не существуют, что они не существуют» принадлежит:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Фалесу"
+      },
+      {
+        "key": "b",
+        "text": "Аль-Фараби"
+      },
+      {
+        "key": "c",
+        "text": "Протагору"
+      },
+      {
+        "key": "d",
+        "text": "Пифагору"
+      },
+      {
+        "key": "e",
+        "text": "Анаксимандр"
+      }
+    ],
+    "correctKey": "e",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Четыре благородные истины о страдании и пути к нирване составляют ядро буддизма."
+  },
+  {
+    "id": "q_044",
+    "number": 44,
+    "level": 3,
+    "text": "Наиболее известным представителем киников является:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Зенон Элейский"
+      },
+      {
+        "key": "b",
+        "text": "Диоген"
+      },
+      {
+        "key": "c",
+        "text": "Пифагор"
+      },
+      {
+        "key": "d",
+        "text": "Фалес"
+      },
+      {
+        "key": "e",
+        "text": "Платон"
+      }
+    ],
+    "correctKey": "e",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Милетская школа названа по древнегреческому полису Милет (Малая Азия)."
+  },
+  {
+    "id": "q_045",
+    "number": 45,
+    "level": 3,
+    "text": "Носителем сознания по Аристотелю является:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Голова"
+      },
+      {
+        "key": "b",
+        "text": "Душа"
+      },
+      {
+        "key": "c",
+        "text": "Сердце"
+      },
+      {
+        "key": "d",
+        "text": "Тело"
+      },
+      {
+        "key": "e",
+        "text": "Любовь"
+      }
+    ],
+    "correctKey": "d",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Протагор из Абдер — крупнейший представитель старших софистов."
+  },
+  {
+    "id": "q_046",
+    "number": 46,
+    "level": 3,
+    "text": "Наиболее знаменитый воспитанник академии Платона:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Пифагор"
+      },
+      {
+        "key": "b",
+        "text": "Аристотель"
+      },
+      {
+        "key": "c",
+        "text": "Левкипп"
+      },
+      {
+        "key": "d",
+        "text": "Евклид"
+      },
+      {
+        "key": "e",
+        "text": "Диоген"
+      }
+    ],
+    "correctKey": "d",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Этот тезис релятивизма сформулировал софист Протагор."
+  },
+  {
+    "id": "q_047",
+    "number": 47,
+    "level": 3,
+    "text": "Термин «апория» значит:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Мировоззрение"
+      },
+      {
+        "key": "b",
+        "text": "Первоначало"
+      },
+      {
+        "key": "c",
+        "text": "Способность мудрствовать"
+      },
+      {
+        "key": "d",
+        "text": "Тупик, неразрешимая ситуация"
+      },
+      {
+        "key": "e",
+        "text": "Переворот души"
+      }
+    ],
+    "correctKey": "e",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Диоген Синопский — самый знаменитый представитель сократической школы киников."
+  },
+  {
+    "id": "q_048",
+    "number": 48,
+    "level": 3,
+    "text": "Формы традиционного казахского миропонимания:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Устное народное творчество"
+      },
+      {
+        "key": "b",
+        "text": "Жыр и терме"
+      },
+      {
+        "key": "c",
+        "text": "Пословицы и поговорки"
+      },
+      {
+        "key": "d",
+        "text": "Героический эпос"
+      },
+      {
+        "key": "e",
+        "text": "Легенды и сказки"
+      }
+    ],
+    "correctKey": "e",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Согласно трактату Аристотеля «О душе», душа является энтелехией тела и носителем разумной деятельности."
+  },
+  {
+    "id": "q_049",
+    "number": 49,
+    "level": 3,
+    "text": "Философское значение категории казахского миропонимания «дуние»:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Материальное богатство"
+      },
+      {
+        "key": "b",
+        "text": "Религия"
+      },
+      {
+        "key": "c",
+        "text": "Существование"
+      },
+      {
+        "key": "d",
+        "text": "Бытие, жизнь, мир"
+      },
+      {
+        "key": "e",
+        "text": "Искусство"
+      }
+    ],
+    "correctKey": "a",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Аристотель учился и работал в Академии Платона на протяжении двадцати лет."
+  },
+  {
+    "id": "q_050",
+    "number": 50,
+    "level": 3,
+    "text": "Философское значение категории казахского миропонимания «араласу»:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Склонность к научной исследовательской деятельности"
+      },
+      {
+        "key": "b",
+        "text": "Умение познавать"
+      },
+      {
+        "key": "c",
+        "text": "Умение работать"
+      },
+      {
+        "key": "d",
+        "text": "Умение жить в жизненном пространстве в мире и согласии со своими соотечественниками и представителями всего человечества"
+      },
+      {
+        "key": "e",
+        "text": "Умение размышлять"
+      }
+    ],
+    "correctKey": "b",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "«Апория» (греч. aporia — безвыходность) означает трудноразрешимую логическую проблему или противоречие."
+  },
+  {
+    "id": "q_051",
+    "number": 51,
+    "level": 3,
+    "text": "Философское значение категории казахского миропонимания «намыс»:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Умение воевать"
+      },
+      {
+        "key": "b",
+        "text": "Наличие осознанного чувства собственного «Я», умение дорожить своим достоинством, честью и независимостью"
+      },
+      {
+        "key": "c",
+        "text": "Наличие хорошего образования"
+      },
+      {
+        "key": "d",
+        "text": "Чувство долга"
+      },
+      {
+        "key": "e",
+        "text": "Осознание жизненной цели и ступеней ее достижения"
+      }
+    ],
+    "correctKey": "d",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Устное народное творчество объединяет все основные жанры и формы традиционного казахского миропонимания."
+  },
+  {
+    "id": "q_052",
+    "number": 52,
+    "level": 3,
+    "text": "Сторонником этического реализма был:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Евклид"
+      },
+      {
+        "key": "b",
+        "text": "Пифагор"
+      },
+      {
+        "key": "c",
+        "text": "Анаксимен"
+      },
+      {
+        "key": "d",
+        "text": "Протагор"
+      },
+      {
+        "key": "e",
+        "text": "Сократ"
+      }
+    ],
+    "correctKey": "d",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Категория «дүние» в казахской философии обозначает мир, бытие, вселенную и человеческую жизнь."
+  },
+  {
+    "id": "q_053",
+    "number": 53,
+    "level": 3,
+    "text": "Какая философия, по Аристотелю, изучала деятельность человека, устройство государства:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Практическая"
+      },
+      {
+        "key": "b",
+        "text": "Политическая"
+      },
+      {
+        "key": "c",
+        "text": "Поэтическая"
+      },
+      {
+        "key": "d",
+        "text": "Энтелехия"
+      },
+      {
+        "key": "e",
+        "text": "Теоретическая"
+      }
+    ],
+    "correctKey": "b",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Аль-Газали в труде «Опровержение философов» подверг критике метафизику перипатетиков (в том числе Ибн Сины)."
+  },
+  {
+    "id": "q_054",
+    "number": 54,
+    "level": 3,
+    "text": "Первой научной теорией считается:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Теория горения"
+      },
+      {
+        "key": "b",
+        "text": "Евклидова геометрия"
+      },
+      {
+        "key": "c",
+        "text": "Теория преломления света"
+      },
+      {
+        "key": "d",
+        "text": "Неэвклидовы геометрии"
+      },
+      {
+        "key": "e",
+        "text": "Теория относительности"
+      }
+    ],
+    "correctKey": "b",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Знаменитый трактат Боэция «Утешение философией» синтезирует онтологические и этические идеи античной мысли."
+  },
+  {
+    "id": "q_055",
+    "number": 55,
+    "level": 3,
+    "text": "«Бытие есть сочетание материи и формы» – считал:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Аристотель"
+      },
+      {
+        "key": "b",
+        "text": "Платон"
+      },
+      {
+        "key": "c",
+        "text": "Демокрит"
+      },
+      {
+        "key": "d",
+        "text": "Парменид"
+      },
+      {
+        "key": "e",
+        "text": "Сократ"
+      }
+    ],
+    "correctKey": "d",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Категория «араласу» выражает открытость к общению, добрососедство и мирное сосуществование с людьми."
+  },
+  {
+    "id": "q_056",
+    "number": 56,
+    "level": 3,
+    "text": "По мнению Аристотеля, наилучшая форма государства:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Полития"
+      },
+      {
+        "key": "b",
+        "text": "Тирания"
+      },
+      {
+        "key": "c",
+        "text": "Демократия"
+      },
+      {
+        "key": "d",
+        "text": "Олигархия"
+      },
+      {
+        "key": "e",
+        "text": "Деспотия"
+      }
+    ],
+    "correctKey": "b",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "«Намыс» означает чувство чести, собственного достоинства и гражданской ответственности."
+  },
+  {
+    "id": "q_057",
+    "number": 57,
+    "level": 3,
+    "text": "Понятие «эманация» означает:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Процесс построения умозаключения"
+      },
+      {
+        "key": "b",
+        "text": "Процесс естественного развития мира явлений"
+      },
+      {
+        "key": "c",
+        "text": "Излияние переполненного самим собой единого бытия"
+      },
+      {
+        "key": "d",
+        "text": "Процесс познания путем припоминания души"
+      },
+      {
+        "key": "e",
+        "text": "Процесс образования вещей путем слияния материи и формы"
+      }
+    ],
+    "correctKey": "e",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "В противоположность релятивизму софистов Сократ отстаивал объективность моральных понятий (этический рационализм/реализм)."
+  },
+  {
+    "id": "q_058",
+    "number": 58,
+    "level": 3,
+    "text": "В решении какой проблемы в средневековой философии появились номинализм и реализм:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Богопознания"
+      },
+      {
+        "key": "b",
+        "text": "Веры и разума"
+      },
+      {
+        "key": "c",
+        "text": "Бога и мира"
+      },
+      {
+        "key": "d",
+        "text": "Человека"
+      },
+      {
+        "key": "e",
+        "text": "Универсалий"
+      }
+    ],
+    "correctKey": "c",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Аристотель делил знание на теоретическое, практическое (этика, экономика, политика) и творческое (поэтическое)."
+  },
+  {
+    "id": "q_059",
+    "number": 59,
+    "level": 3,
+    "text": "«Верую, ибо абсурдно», − такое философское кредо высказывал в свое время:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Тертуллиан"
+      },
+      {
+        "key": "b",
+        "text": "Фома Аквинский"
+      },
+      {
+        "key": "c",
+        "text": "П.Абеляр"
+      },
+      {
+        "key": "d",
+        "text": "Пророк Моисей"
+      },
+      {
+        "key": "e",
+        "text": "Августин Блаженный"
+      }
+    ],
+    "correctKey": "b",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Евклидова геометрия («Начала») стала первым образцом дедуктивно-аксиоматической научной теории."
+  },
+  {
+    "id": "q_060",
+    "number": 60,
+    "level": 3,
+    "text": "«Смотрите, чтобы никто не увлек вас философией… по стихиям мира сего», – учил:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Марк Аврелий"
+      },
+      {
+        "key": "b",
+        "text": "Фома Аквинский"
+      },
+      {
+        "key": "c",
+        "text": "Августин"
+      },
+      {
+        "key": "d",
+        "text": "Тит Ливий"
+      },
+      {
+        "key": "e",
+        "text": "Тертуллиан"
+      }
+    ],
+    "correctKey": "b",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Учение о единстве материи и формы (гилеморфизм) разработал Аристотель."
+  },
+  {
+    "id": "q_061",
+    "number": 61,
+    "level": 4,
+    "text": "Характерная черта средневековой Европы:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Догматизм"
+      },
+      {
+        "key": "b",
+        "text": "Имморализм"
+      },
+      {
+        "key": "c",
+        "text": "Теоцентризм"
+      },
+      {
+        "key": "d",
+        "text": "Экзистенциализм"
+      },
+      {
+        "key": "e",
+        "text": "Философский материализм"
+      }
+    ],
+    "correctKey": "e",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Среди предложенных вариантов единственной «правильной» формой правления у Аристотеля является аристократия."
+  },
+  {
+    "id": "q_062",
+    "number": 62,
+    "level": 4,
+    "text": "Автор «Книги исцеления»:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Ибн Рушд"
+      },
+      {
+        "key": "b",
+        "text": "Aль Газали"
+      },
+      {
+        "key": "c",
+        "text": "Aль Фараби"
+      },
+      {
+        "key": "d",
+        "text": "АльБируни"
+      },
+      {
+        "key": "e",
+        "text": "Ибн Сина"
+      }
+    ],
+    "correctKey": "a",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "В неоплатонизме (Плотин) эманация — истечение, излияние мирового бытия из сверхсущего Единого."
+  },
+  {
+    "id": "q_063",
+    "number": 63,
+    "level": 4,
+    "text": "Основатель средневековой арабо-мусульманской философии:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Аль Фараби"
+      },
+      {
+        "key": "b",
+        "text": "Ибн Рушд"
+      },
+      {
+        "key": "c",
+        "text": "Aль Кинди"
+      },
+      {
+        "key": "d",
+        "text": "Ибн Сина"
+      },
+      {
+        "key": "e",
+        "text": "Aль Бируни"
+      }
+    ],
+    "correctKey": "d",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Реализм и номинализм возникли в ходе средневекового спора об универсалиях (природе общих понятий)."
+  },
+  {
+    "id": "q_064",
+    "number": 64,
+    "level": 4,
+    "text": "Выдающийся философ и врач арабо-мусульманского средневековья, автор «Канона врачебной науки»:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Ибн Бадж"
+      },
+      {
+        "key": "b",
+        "text": "Аль Кинди"
+      },
+      {
+        "key": "c",
+        "text": "Ибн Сина"
+      },
+      {
+        "key": "d",
+        "text": "Аль Фараби"
+      },
+      {
+        "key": "e",
+        "text": "Ибн Рушд"
+      }
+    ],
+    "correctKey": "d",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Знаменитая формула иррационалистического фидеизма приписывается раннехристианскому автору Тертуллиану."
+  },
+  {
+    "id": "q_065",
+    "number": 65,
+    "level": 4,
+    "text": "Против кого была направлена книга ибн Рушда «Опровержение опровержения»:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Аль Фараби"
+      },
+      {
+        "key": "b",
+        "text": "Ибн Бадж"
+      },
+      {
+        "key": "c",
+        "text": "Aль Бируни"
+      },
+      {
+        "key": "d",
+        "text": "Aль Газали"
+      },
+      {
+        "key": "e",
+        "text": "Ибн Сина"
+      }
+    ],
+    "correctKey": "c",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "В учебных тестах это предостережение против языческой философии связывается с Тертуллианом."
+  },
+  {
+    "id": "q_066",
+    "number": 66,
+    "level": 4,
+    "text": "Автор книги «Опровержение философов», представитель философии суфизма:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Аль Газали"
+      },
+      {
+        "key": "b",
+        "text": "Аль Ансари"
+      },
+      {
+        "key": "c",
+        "text": "Ибн Араби"
+      },
+      {
+        "key": "d",
+        "text": "Руми"
+      },
+      {
+        "key": "e",
+        "text": "Яссауи"
+      }
+    ],
+    "correctKey": "d",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Теоцентризм — определяющая черта средневековой европейской философии и культуры."
+  },
+  {
+    "id": "q_067",
+    "number": 67,
+    "level": 4,
+    "text": "Высказывание о том, что арабские мыслители принесли в Европу радостное свободомыслие, принадлежит:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Маркс"
+      },
+      {
+        "key": "b",
+        "text": "Энгельс"
+      },
+      {
+        "key": "c",
+        "text": "Фейербах"
+      },
+      {
+        "key": "d",
+        "text": "Монтескье"
+      },
+      {
+        "key": "e",
+        "text": "Дидро"
+      }
+    ],
+    "correctKey": "a",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "«Книга исцеления» («Китаб аш-шифа») — главный философский труд Ибн Сины (Авиценны)."
+  },
+  {
+    "id": "q_068",
+    "number": 68,
+    "level": 4,
+    "text": "Мыслитель, сформулировавший 5 доказательств бытия бога:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Макиавелли"
+      },
+      {
+        "key": "b",
+        "text": "Августин Блаженный"
+      },
+      {
+        "key": "c",
+        "text": "Эразм Роттердамский"
+      },
+      {
+        "key": "d",
+        "text": "Фома Аквинский"
+      },
+      {
+        "key": "e",
+        "text": "Уильям Оккам"
+      }
+    ],
+    "correctKey": "c",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Аль-Кинди («философ арабов») считается основоположником арабо-мусульманской философии (восточного перипатетизма)."
+  },
+  {
+    "id": "q_069",
+    "number": 69,
+    "level": 4,
+    "text": "Начало социальным утопиям Возрождения положили философские взгляды:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Данте"
+      },
+      {
+        "key": "b",
+        "text": "Леонардо да Винчи"
+      },
+      {
+        "key": "c",
+        "text": "Э. Роттердамского"
+      },
+      {
+        "key": "d",
+        "text": "Лоренцо Вала"
+      },
+      {
+        "key": "e",
+        "text": "Томаса Мора"
+      }
+    ],
+    "correctKey": "d",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "«Канон врачебной науки» написал Ибн Сина (Авиценна)."
+  },
+  {
+    "id": "q_070",
+    "number": 70,
+    "level": 4,
+    "text": "Начало философии политики в эпоху формирования раннебуржуазных отношений положил…",
+    "options": [
+      {
+        "key": "a",
+        "text": "Мирандола"
+      },
+      {
+        "key": "b",
+        "text": "Макиавелли"
+      },
+      {
+        "key": "c",
+        "text": "Кампанелла"
+      },
+      {
+        "key": "d",
+        "text": "Кардинал Мазарини"
+      },
+      {
+        "key": "e",
+        "text": "Кардинал Ришелье"
+      }
+    ],
+    "correctKey": "c",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Ибн Рушд написал «Опровержение опровержения» в ответ на труд аль-Газали «Опровержение философов»."
+  },
+  {
+    "id": "q_071",
+    "number": 71,
+    "level": 4,
+    "text": "Характерное для эпохи Возрождения понимание человека",
+    "options": [
+      {
+        "key": "a",
+        "text": "Человек – творец, художник"
+      },
+      {
+        "key": "b",
+        "text": "Человек – существо мыслящее"
+      },
+      {
+        "key": "c",
+        "text": "Человек – создатель всего земного"
+      },
+      {
+        "key": "d",
+        "text": "Человек – общественное существо"
+      },
+      {
+        "key": "e",
+        "text": "Человек – общественное творение, одаренное душой"
+      }
+    ],
+    "correctKey": "a",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "«Опровержение философов» («Тахафут аль-фаласифа») написал Абу Хамид аль-Газали."
+  },
+  {
+    "id": "q_072",
+    "number": 72,
+    "level": 4,
+    "text": "Основной постулат эмпиризма:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Высший вид познания – интуиция"
+      },
+      {
+        "key": "b",
+        "text": "Все познание основано на опыте"
+      },
+      {
+        "key": "c",
+        "text": "Источником познания является божественное откровение"
+      },
+      {
+        "key": "d",
+        "text": "Разум – основной источник познания мира"
+      },
+      {
+        "key": "e",
+        "text": "Мир непознаваем"
+      }
+    ],
+    "correctKey": "c",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Эта характеристика влияния арабской философии и науки на Европу приводится у Ф. Энгельса («Диалектика природы»)."
+  },
+  {
+    "id": "q_073",
+    "number": 73,
+    "level": 4,
+    "text": "Основной постулат рационализма:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Разум – основной источник познания мира"
+      },
+      {
+        "key": "b",
+        "text": "Все познание основано на опыте"
+      },
+      {
+        "key": "c",
+        "text": "Высший вид познания – интуиция"
+      },
+      {
+        "key": "d",
+        "text": "Источником познания является божественное откровение"
+      },
+      {
+        "key": "e",
+        "text": "Познание мира вызывает сомнения"
+      }
+    ],
+    "correctKey": "c",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Пять рациональных доказательств бытия Бога сформулировал Фома Аквинский."
+  },
+  {
+    "id": "q_074",
+    "number": 74,
+    "level": 4,
+    "text": "Представитель Нового времени сформулировавший изречение: «Я мыслю, следовательно, я существую»?",
+    "options": [
+      {
+        "key": "a",
+        "text": "И. Фихте"
+      },
+      {
+        "key": "b",
+        "text": "Р. Декарт"
+      },
+      {
+        "key": "c",
+        "text": "Ф. Бэкон"
+      },
+      {
+        "key": "d",
+        "text": "И. Кант"
+      },
+      {
+        "key": "e",
+        "text": "Д. Локк"
+      }
+    ],
+    "correctKey": "d",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Томас Мор написал знаменитую «Утопию» (1516), положившую начало жанру социальных утопий."
+  },
+  {
+    "id": "q_075",
+    "number": 75,
+    "level": 4,
+    "text": "«Мир существует постольку, поскольку существую я» (Д. Юм) – тезис из учения:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Сенсуализм"
+      },
+      {
+        "key": "b",
+        "text": "Рационализм"
+      },
+      {
+        "key": "c",
+        "text": "Монадология"
+      },
+      {
+        "key": "d",
+        "text": "Марксизм"
+      },
+      {
+        "key": "e",
+        "text": "Солипсизм"
+      }
+    ],
+    "correctKey": "b",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Никколо Макиавелли («Государь») заложил основы светской политической философии."
+  },
+  {
+    "id": "q_076",
+    "number": 76,
+    "level": 4,
+    "text": "Идеи Неба, Умай, Жер, Су, повлиявшие на казахское миропонимание, относятся к средневековому религиозно-философскому учению:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Буддизм"
+      },
+      {
+        "key": "b",
+        "text": "Манихейство"
+      },
+      {
+        "key": "c",
+        "text": "Зороастризм"
+      },
+      {
+        "key": "d",
+        "text": "Шаманизм"
+      },
+      {
+        "key": "e",
+        "text": "Тенгрианство"
+      }
+    ],
+    "correctKey": "e",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Ренессансный антропоцентризм понимает человека как свободного творца и художника самого себя и мира."
+  },
+  {
+    "id": "q_077",
+    "number": 77,
+    "level": 4,
+    "text": "Кто написал поэму «Заблудившаяся жизнь» («Адасқан өмір»):",
+    "options": [
+      {
+        "key": "a",
+        "text": "М. Дулатов"
+      },
+      {
+        "key": "b",
+        "text": "С. Сейфуллин"
+      },
+      {
+        "key": "c",
+        "text": "А. Кунанбаев"
+      },
+      {
+        "key": "d",
+        "text": "С. Торайгыров"
+      },
+      {
+        "key": "e",
+        "text": "А. Байтурсынов"
+      }
+    ],
+    "correctKey": "a",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Эмпиризм утверждает, что источником и основой всякого знания является чувственный опыт."
+  },
+  {
+    "id": "q_078",
+    "number": 78,
+    "level": 4,
+    "text": "Проблемы кризисных, пограничных ситуаций в существовании человека рассматриваются в:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Экзистенциализме"
+      },
+      {
+        "key": "b",
+        "text": "Феноменологии"
+      },
+      {
+        "key": "c",
+        "text": "Герменевтике"
+      },
+      {
+        "key": "d",
+        "text": "Структурализме"
+      },
+      {
+        "key": "e",
+        "text": "Лингвистической философии"
+      }
+    ],
+    "correctKey": "d",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Рационализм признаёт разум главным источником и критерием достоверного знания."
+  },
+  {
+    "id": "q_079",
+    "number": 79,
+    "level": 4,
+    "text": "Кто из писателей познакомил впервые казахских читателей с буддизмом:",
+    "options": [
+      {
+        "key": "a",
+        "text": "М. Ауэзов"
+      },
+      {
+        "key": "b",
+        "text": "А. Кекильбаев"
+      },
+      {
+        "key": "c",
+        "text": "А. Кунанбаев"
+      },
+      {
+        "key": "d",
+        "text": "С. Муканов"
+      },
+      {
+        "key": "e",
+        "text": "Г. Мусрепов"
+      }
+    ],
+    "correctKey": "d",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "«Cogito, ergo sum» («Я мыслю, следовательно, я существую») принадлежит Рене Декарту."
+  },
+  {
+    "id": "q_080",
+    "number": 80,
+    "level": 4,
+    "text": "Основной способ передачи знаний у кочевников:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Религия"
+      },
+      {
+        "key": "b",
+        "text": "Устное народное творчество"
+      },
+      {
+        "key": "c",
+        "text": "Книги"
+      },
+      {
+        "key": "d",
+        "text": "Пространственное мышление"
+      },
+      {
+        "key": "e",
+        "text": "Школы"
+      }
+    ],
+    "correctKey": "e",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Признание единственной достоверной реальностью только собственного «Я» и его ощущений называется солипсизмом."
+  },
+  {
+    "id": "q_081",
+    "number": 81,
+    "level": 5,
+    "text": "Кого называют «первым апостолом просвещения» в Казахстане?",
+    "options": [
+      {
+        "key": "a",
+        "text": "Ш. Кудайбердиева"
+      },
+      {
+        "key": "b",
+        "text": "И. Алтынсарина"
+      },
+      {
+        "key": "c",
+        "text": "О. Сулейменова"
+      },
+      {
+        "key": "d",
+        "text": "М. Жумабаева"
+      },
+      {
+        "key": "e",
+        "text": "Ш. Валиханова"
+      }
+    ],
+    "correctKey": "d",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Почитание Тенгри (Неба), Умай и Жер-Су составляет основу тенгрианства."
+  },
+  {
+    "id": "q_082",
+    "number": 82,
+    "level": 5,
+    "text": "X. А. Яссауи был…",
+    "options": [
+      {
+        "key": "a",
+        "text": "Математиком"
+      },
+      {
+        "key": "b",
+        "text": "Жырау"
+      },
+      {
+        "key": "c",
+        "text": "Шаманом"
+      },
+      {
+        "key": "d",
+        "text": "Суфистом"
+      },
+      {
+        "key": "e",
+        "text": "Целителем"
+      }
+    ],
+    "correctKey": "e",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Центральная проблема философии Абая — человек и пути его духовного и нравственного совершенствования."
+  },
+  {
+    "id": "q_083",
+    "number": 83,
+    "level": 5,
+    "text": "Нашел ли Коркыт ата вечную жизнь?",
+    "options": [
+      {
+        "key": "a",
+        "text": "Нет, он пришел к пониманию бесполезности жизни"
+      },
+      {
+        "key": "b",
+        "text": "Нашел в бытие"
+      },
+      {
+        "key": "c",
+        "text": "Нашел в Гулистане"
+      },
+      {
+        "key": "d",
+        "text": "Нашел в звуках кобыза, в духовности"
+      },
+      {
+        "key": "e",
+        "text": "Нашел в Жеруйюк"
+      }
+    ],
+    "correctKey": "a",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Философскую поэму «Адасқан өмір» («Заблудившаяся жизнь») написал Султанмахмут Торайгыров."
+  },
+  {
+    "id": "q_084",
+    "number": 84,
+    "level": 5,
+    "text": "Что сделал А. Яссауи, как суфист, на пути духовного развития?",
+    "options": [
+      {
+        "key": "a",
+        "text": "Искал счастье"
+      },
+      {
+        "key": "b",
+        "text": "Всю жизнь молчал"
+      },
+      {
+        "key": "c",
+        "text": "Раздал свое богатство нищим"
+      },
+      {
+        "key": "d",
+        "text": "В возрасте 63 лет ушел жить в подземелье"
+      },
+      {
+        "key": "e",
+        "text": "Объяснял народу учение ислама"
+      }
+    ],
+    "correctKey": "d",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Кризисные и пограничные ситуации бытия человека (смерть, страдание, вина, выбор) исследуются в экзистенциализме."
+  },
+  {
+    "id": "q_085",
+    "number": 85,
+    "level": 5,
+    "text": "Распространенное среди казахов высказывание: «В Мекке – Мухаммед, в Туркестане – …»",
+    "options": [
+      {
+        "key": "a",
+        "text": "Юсуп Баласагуни"
+      },
+      {
+        "key": "b",
+        "text": "Султанмахмут"
+      },
+      {
+        "key": "c",
+        "text": "Кожа Ахмет"
+      },
+      {
+        "key": "d",
+        "text": "Истина"
+      },
+      {
+        "key": "e",
+        "text": "Сулеймен"
+      }
+    ],
+    "correctKey": "d",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Абай Кунанбаев в своих «Словах назидания» обращался к мировым религиям и философским учениям Востока, включая буддизм."
+  },
+  {
+    "id": "q_086",
+    "number": 86,
+    "level": 5,
+    "text": "Кто из казахских просветителей говорил о необходимости познания мира:",
+    "options": [
+      {
+        "key": "a",
+        "text": "А. Байтурсынов"
+      },
+      {
+        "key": "b",
+        "text": "С.Торайгыров"
+      },
+      {
+        "key": "c",
+        "text": "М. Дулатов"
+      },
+      {
+        "key": "d",
+        "text": "А. Кунанбаев"
+      },
+      {
+        "key": "e",
+        "text": "О. Сегизбаев"
+      }
+    ],
+    "correctKey": "e",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Устное народное творчество служило главным способом сохранения и передачи знаний, морали и истории в кочевой культуре."
+  },
+  {
+    "id": "q_087",
+    "number": 87,
+    "level": 5,
+    "text": "Основополагающим началом мироздания по Шопенгауэру является:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Разумное отношение к миру"
+      },
+      {
+        "key": "b",
+        "text": "Абсолютная идея"
+      },
+      {
+        "key": "c",
+        "text": "Воля к победе"
+      },
+      {
+        "key": "d",
+        "text": "Мировая воля"
+      },
+      {
+        "key": "e",
+        "text": "Воля к власти"
+      }
+    ],
+    "correctKey": "e",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Ыбрай Алтынсарин — выдающийся педагог-просветитель, открывший первые светские школы в Казахстане."
+  },
+  {
+    "id": "q_088",
+    "number": 88,
+    "level": 5,
+    "text": "Автор концепции сверхчеловека:",
+    "options": [
+      {
+        "key": "a",
+        "text": "А.Шопенгауэр"
+      },
+      {
+        "key": "b",
+        "text": "И. Кант"
+      },
+      {
+        "key": "c",
+        "text": "К. Маркс"
+      },
+      {
+        "key": "d",
+        "text": "Э.Гуссерль"
+      },
+      {
+        "key": "e",
+        "text": "Ф.Ницше"
+      }
+    ],
+    "correctKey": "b",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Ходжа Ахмет Ясави был крупным суфийским мыслителем и духовным наставником."
+  },
+  {
+    "id": "q_089",
+    "number": 89,
+    "level": 5,
+    "text": "Причиной «идола пещеры» является, по мнению Ф. Бэкона:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Субъективные особенности познавательных способностей индивида"
+      },
+      {
+        "key": "b",
+        "text": "Непознаваемость мира «вещей в себе»"
+      },
+      {
+        "key": "c",
+        "text": "Наделение природных явлений человеческими характеристиками"
+      },
+      {
+        "key": "d",
+        "text": "Различие в объяснении смысла понятий"
+      },
+      {
+        "key": "e",
+        "text": "Некритически заимствованные из различных философских систем представления о мире"
+      }
+    ],
+    "correctKey": "e",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Согласно легенде, Коркыт ата обрёл бессмертие в искусстве, музыке кобыза и духовном наследии народа."
+  },
+  {
+    "id": "q_090",
+    "number": 90,
+    "level": 5,
+    "text": "Представитель классической немецкой философии:",
+    "options": [
+      {
+        "key": "a",
+        "text": "А. Камю"
+      },
+      {
+        "key": "b",
+        "text": "О. Шпенглер"
+      },
+      {
+        "key": "c",
+        "text": "Р. Декарт"
+      },
+      {
+        "key": "d",
+        "text": "И. Кант"
+      },
+      {
+        "key": "e",
+        "text": "Ф. Ницше"
+      }
+    ],
+    "correctKey": "e",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Достигнув возраста пророка Мухаммеда (63 лет), Ходжа Ахмет Ясави удалился в подземную келью (хильвет) для аскезы и духовного созерцания."
+  },
+  {
+    "id": "q_091",
+    "number": 91,
+    "level": 5,
+    "text": "Автор «Критики чистого разума»:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Э. Фромм"
+      },
+      {
+        "key": "b",
+        "text": "Р. Декарт"
+      },
+      {
+        "key": "c",
+        "text": "И. Кант"
+      },
+      {
+        "key": "d",
+        "text": "Ж.П. Сартр"
+      },
+      {
+        "key": "e",
+        "text": "Д. Юм"
+      }
+    ],
+    "correctKey": "a",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Известная народная формула: «Мәдинада — Мұхаммед, Түркістанда — Қожа Ахмет»."
+  },
+  {
+    "id": "q_092",
+    "number": 92,
+    "level": 5,
+    "text": "Автор «Феноменологии духа»:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Гегель"
+      },
+      {
+        "key": "b",
+        "text": "Фихте"
+      },
+      {
+        "key": "c",
+        "text": "Фейербах"
+      },
+      {
+        "key": "d",
+        "text": "Гуссерль"
+      },
+      {
+        "key": "e",
+        "text": "Д. Юм"
+      }
+    ],
+    "correctKey": "a",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Абай Кунанбаев в «Словах назидания» неустанно призывал к науке, просвещению и познанию мира."
+  },
+  {
+    "id": "q_093",
+    "number": 93,
+    "level": 5,
+    "text": "Мыслитель, утверждавший, что в основе мира лежит Абсолютная Идея:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Д. Юм"
+      },
+      {
+        "key": "b",
+        "text": "Фалес"
+      },
+      {
+        "key": "c",
+        "text": "Гегель"
+      },
+      {
+        "key": "d",
+        "text": "Анаксимен"
+      },
+      {
+        "key": "e",
+        "text": "Конфуций"
+      }
+    ],
+    "correctKey": "b",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Артур Шопенгауэр считал сущностью и основой мира слепую иррациональную «мировую волю»."
+  },
+  {
+    "id": "q_094",
+    "number": 94,
+    "level": 5,
+    "text": "Высказывание, относящееся к категорическому императиву Канта:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Принципом жизни является аскетизм"
+      },
+      {
+        "key": "b",
+        "text": "Стремись к золотой середине"
+      },
+      {
+        "key": "c",
+        "text": "Человек не средство достижения цели, но сама цель"
+      },
+      {
+        "key": "d",
+        "text": "Считай себя лучше других"
+      },
+      {
+        "key": "e",
+        "text": "Платон – мне друг, но истина дороже"
+      }
+    ],
+    "correctKey": "d",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Учение о сверхчеловеке («Übermensch») создал Фридрих Ницше."
+  },
+  {
+    "id": "q_095",
+    "number": 95,
+    "level": 5,
+    "text": "Антропологический материализм в философии создал:",
+    "options": [
+      {
+        "key": "a",
+        "text": "И. Кант"
+      },
+      {
+        "key": "b",
+        "text": "Протагор"
+      },
+      {
+        "key": "c",
+        "text": "Л.Толстой"
+      },
+      {
+        "key": "d",
+        "text": "Л.Фейербах"
+      },
+      {
+        "key": "e",
+        "text": "И. Фихте"
+      }
+    ],
+    "correctKey": "e",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "«Идолы пещеры» обусловлены индивидуальными особенностями, склонностями и воспитанием каждого отдельного человека."
+  },
+  {
+    "id": "q_096",
+    "number": 96,
+    "level": 5,
+    "text": "Основателем философии психоанализа является:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Ф. Шеллинг"
+      },
+      {
+        "key": "b",
+        "text": "Шопенгауэр"
+      },
+      {
+        "key": "c",
+        "text": "И. Кант"
+      },
+      {
+        "key": "d",
+        "text": "З. Фрейд"
+      },
+      {
+        "key": "e",
+        "text": "Г. Спенсер"
+      }
+    ],
+    "correctKey": "d",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Иммануил Кант — основатель немецкой классической философии."
+  },
+  {
+    "id": "q_097",
+    "number": 97,
+    "level": 5,
+    "text": "Представитель немецкой классический философии, поставивший задачу критической оценки познавательных возможностей человека:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Гегель"
+      },
+      {
+        "key": "b",
+        "text": "Кант"
+      },
+      {
+        "key": "c",
+        "text": "Лейбниц"
+      },
+      {
+        "key": "d",
+        "text": "Шеллинг"
+      },
+      {
+        "key": "e",
+        "text": "Фихте"
+      }
+    ],
+    "correctKey": "b",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "«Критику чистого разума» написал Иммануил Кант."
+  },
+  {
+    "id": "q_098",
+    "number": 98,
+    "level": 5,
+    "text": "Первым в истории философии создал систему категорий, принципов и законов диалектической логики:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Р. Декарт"
+      },
+      {
+        "key": "b",
+        "text": "И. Кант"
+      },
+      {
+        "key": "c",
+        "text": "К. Маркс"
+      },
+      {
+        "key": "d",
+        "text": "И. Фихте"
+      },
+      {
+        "key": "e",
+        "text": "Г. Гегель"
+      }
+    ],
+    "correctKey": "b",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "«Феноменологию духа» написал Г.В.Ф. Гегель."
+  },
+  {
+    "id": "q_099",
+    "number": 99,
+    "level": 5,
+    "text": "Движущей силой развития общества по Марксу является:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Саморазвитие абсолютной идеи"
+      },
+      {
+        "key": "b",
+        "text": "Влияние географической среды"
+      },
+      {
+        "key": "c",
+        "text": "Классовая борьба"
+      },
+      {
+        "key": "d",
+        "text": "Объективная и историческая неизбежность"
+      },
+      {
+        "key": "e",
+        "text": "Активность выдающейся личности"
+      }
+    ],
+    "correctKey": "b",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "В объективном идеализме Гегеля первоосновой действительности является саморазвивающаяся Абсолютная Идея."
+  },
+  {
+    "id": "q_100",
+    "number": 100,
+    "level": 5,
+    "text": "Преодоление отчуждения по Марксу возможно благодаря:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Ликвидации невежества"
+      },
+      {
+        "key": "b",
+        "text": "Секуляризации"
+      },
+      {
+        "key": "c",
+        "text": "Ликвидации частной собственности"
+      },
+      {
+        "key": "d",
+        "text": "Буржуазной революции"
+      },
+      {
+        "key": "e",
+        "text": "Ликвидация рабочих и крестьян"
+      }
+    ],
+    "correctKey": "d",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Практическая формулировка категорического императива Канта требует относиться к человеку всегда как к цели, а не только как к средству."
+  },
+  {
+    "id": "q_101",
+    "number": 101,
+    "level": 6,
+    "text": "В чем Шакарим видел сущность человека:",
+    "options": [
+      {
+        "key": "a",
+        "text": "В вере в бога"
+      },
+      {
+        "key": "b",
+        "text": "В глазах"
+      },
+      {
+        "key": "c",
+        "text": "В наличии совести"
+      },
+      {
+        "key": "d",
+        "text": "В наличии души"
+      },
+      {
+        "key": "e",
+        "text": "В разуме"
+      }
+    ],
+    "correctKey": "b",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Антропологический материализм разработал Людвиг Фейербах."
+  },
+  {
+    "id": "q_102",
+    "number": 102,
+    "level": 6,
+    "text": "Герменевтика - это:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Философия понимания"
+      },
+      {
+        "key": "b",
+        "text": "Философский эмпиризм"
+      },
+      {
+        "key": "c",
+        "text": "Религиозная философия"
+      },
+      {
+        "key": "d",
+        "text": "Философия природы"
+      },
+      {
+        "key": "e",
+        "text": "Философия существования"
+      }
+    ],
+    "correctKey": "c",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Основателем психоанализа является Зигмунд Фрейд."
+  },
+  {
+    "id": "q_103",
+    "number": 103,
+    "level": 6,
+    "text": "«Адам бол!» – моральный принцип…",
+    "options": [
+      {
+        "key": "a",
+        "text": "Ш. Кудайбердиев"
+      },
+      {
+        "key": "b",
+        "text": "М. Шаханова"
+      },
+      {
+        "key": "c",
+        "text": "Ч. Валиханова"
+      },
+      {
+        "key": "d",
+        "text": "Ж. Баласагуни"
+      },
+      {
+        "key": "e",
+        "text": "А. Кунанбаев"
+      }
+    ],
+    "correctKey": "a",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Критическое исследование границ и способностей разума провёл Иммануил Кант."
+  },
+  {
+    "id": "q_104",
+    "number": 104,
+    "level": 6,
+    "text": "Что такое «Жеты Жаргы»?",
+    "options": [
+      {
+        "key": "a",
+        "text": "Законы Аблай Хана"
+      },
+      {
+        "key": "b",
+        "text": "Обычное право казахов в XVIII веке"
+      },
+      {
+        "key": "c",
+        "text": "Обычное право казахов в XVI веке"
+      },
+      {
+        "key": "d",
+        "text": "Законы Чингизхана"
+      },
+      {
+        "key": "e",
+        "text": "Законы Тамерлана"
+      }
+    ],
+    "correctKey": "b",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Систему категорий и законов диалектической логики создал Г.В.Ф. Гегель."
+  },
+  {
+    "id": "q_105",
+    "number": 105,
+    "level": 6,
+    "text": "Автором какой философско-исторической концепции является Тойнби:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Развития цивилизаций через Вызовы и Ответы"
+      },
+      {
+        "key": "b",
+        "text": "«Осевого времени»"
+      },
+      {
+        "key": "c",
+        "text": "«Пассионарного толчка» как условия появления этноса"
+      },
+      {
+        "key": "d",
+        "text": "Всемирной истории как единого духовного процесса"
+      },
+      {
+        "key": "e",
+        "text": "«Логического рассуждения»"
+      }
+    ],
+    "correctKey": "a",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "В марксистской философии истории движущей силой классовых обществ выступает классовая борьба."
+  },
+  {
+    "id": "q_106",
+    "number": 106,
+    "level": 6,
+    "text": "О. Шпенглер пришел к выводу, цивилизация это:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Сохранение культурного наследия"
+      },
+      {
+        "key": "b",
+        "text": "Деградация, упадок культуры"
+      },
+      {
+        "key": "c",
+        "text": "Становление новых элементов культуры"
+      },
+      {
+        "key": "d",
+        "text": "Синоним культуры"
+      },
+      {
+        "key": "e",
+        "text": "Культурная необходимость"
+      }
+    ],
+    "correctKey": "c",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "По К. Марксу, устранение отчуждения человека связано с ликвидацией частной собственности на средства производства."
+  },
+  {
+    "id": "q_107",
+    "number": 107,
+    "level": 6,
+    "text": "Креационизм объясняет возникновение жизни:",
+    "options": [
+      {
+        "key": "a",
+        "text": "самоорганизацией материи"
+      },
+      {
+        "key": "b",
+        "text": "абиогенезом"
+      },
+      {
+        "key": "c",
+        "text": "биогенезом"
+      },
+      {
+        "key": "d",
+        "text": "появлением из космоса"
+      },
+      {
+        "key": "e",
+        "text": "творением"
+      }
+    ],
+    "correctKey": "e",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Шакарим видел подлинную сущность человека в совести («ұждан»)."
+  },
+  {
+    "id": "q_108",
+    "number": 108,
+    "level": 6,
+    "text": "Под «универсалиями» в средневековой философии понималась:",
+    "options": [
+      {
+        "key": "a",
+        "text": "общие идеи, существующие «около вещей»"
+      },
+      {
+        "key": "b",
+        "text": "общие идеи, существующие «в вещах»"
+      },
+      {
+        "key": "c",
+        "text": "общие идеи, существующие «после вещей»"
+      },
+      {
+        "key": "d",
+        "text": "природа общих понятий"
+      },
+      {
+        "key": "e",
+        "text": "идеи, существующие «до вещей"
+      }
+    ],
+    "correctKey": "d",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Герменевтика — искусство толкования текстов и философское учение о понимании."
+  },
+  {
+    "id": "q_109",
+    "number": 109,
+    "level": 6,
+    "text": "Автор изречения «Без логики нет науки»",
+    "options": [
+      {
+        "key": "a",
+        "text": "аль–Газали"
+      },
+      {
+        "key": "b",
+        "text": "ибн-Рушд"
+      },
+      {
+        "key": "c",
+        "text": "аль–Фараби"
+      },
+      {
+        "key": "d",
+        "text": "ибн-Баджа."
+      },
+      {
+        "key": "e",
+        "text": "ибн-Сина"
+      }
+    ],
+    "correctKey": "a",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Нравственный девиз «Адам бол!» («Будь Человеком!») сформулировал Абай Кунанбаев."
+  },
+  {
+    "id": "q_110",
+    "number": 110,
+    "level": 6,
+    "text": "Автор трактата «Опровержение опровержения»:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Ибн-Рушд"
+      },
+      {
+        "key": "b",
+        "text": "Ибн-Сина"
+      },
+      {
+        "key": "c",
+        "text": "Бируни."
+      },
+      {
+        "key": "d",
+        "text": "Аль-Фараби"
+      },
+      {
+        "key": "e",
+        "text": "Ибн-Халдун"
+      }
+    ],
+    "correctKey": "c",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "«Жеті жарғы» — свод законов обычного права казахов эпохи хана Тауке (рубеж XVII–XVIII вв.)."
+  },
+  {
+    "id": "q_111",
+    "number": 111,
+    "level": 6,
+    "text": "Кто является автором учения об «идолах» разума:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Д. Дидро"
+      },
+      {
+        "key": "b",
+        "text": "Г. Гегель"
+      },
+      {
+        "key": "c",
+        "text": "Р.Декарт"
+      },
+      {
+        "key": "d",
+        "text": "Ф.Бэкон"
+      },
+      {
+        "key": "e",
+        "text": "И.Кант"
+      }
+    ],
+    "correctKey": "d",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Арнольд Тойнби обосновал теорию локальных цивилизаций, развивающихся через закон «Вызова и Ответа»."
+  },
+  {
+    "id": "q_112",
+    "number": 112,
+    "level": 6,
+    "text": "Кто разработал основные законы диалектики?",
+    "options": [
+      {
+        "key": "a",
+        "text": "Г.Гегель"
+      },
+      {
+        "key": "b",
+        "text": "Л. Фейербах"
+      },
+      {
+        "key": "c",
+        "text": "И.Фихте"
+      },
+      {
+        "key": "d",
+        "text": "Ф.Шеллинг"
+      },
+      {
+        "key": "e",
+        "text": "И.Кант"
+      }
+    ],
+    "correctKey": "e",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "В «Закате Европы» О. Шпенглер рассматривал цивилизацию как завершающую стадию окостенения и упадка культуры."
+  },
+  {
+    "id": "q_113",
+    "number": 113,
+    "level": 6,
+    "text": "Автор изречения «Свобода есть осознанная необходимость»:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Дж. Локк"
+      },
+      {
+        "key": "b",
+        "text": "Г.Ф. Лейбниц"
+      },
+      {
+        "key": "c",
+        "text": "Б.Спиноза"
+      },
+      {
+        "key": "d",
+        "text": "Фр. Бэкон"
+      },
+      {
+        "key": "e",
+        "text": "Р.Декарт."
+      }
+    ],
+    "correctKey": "b",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Пантеизм отождествляет Бога и природу (весь мир)."
+  },
+  {
+    "id": "q_114",
+    "number": 114,
+    "level": 6,
+    "text": "Кто разделил опытное знание на «плодоносные» и «светоносные»?",
+    "options": [
+      {
+        "key": "a",
+        "text": "Дж.Локк"
+      },
+      {
+        "key": "b",
+        "text": "Ф.Бэкон"
+      },
+      {
+        "key": "c",
+        "text": "Спиноза."
+      },
+      {
+        "key": "d",
+        "text": "Декарт"
+      },
+      {
+        "key": "e",
+        "text": "И.Кант"
+      }
+    ],
+    "correctKey": "c",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Классическая диалектическая триада: Тезис — Антитезис — Синтез."
+  },
+  {
+    "id": "q_115",
+    "number": 115,
+    "level": 6,
+    "text": "Основателем позитивизма является:",
+    "options": [
+      {
+        "key": "a",
+        "text": "О.Конт"
+      },
+      {
+        "key": "b",
+        "text": "С-П. Сартр"
+      },
+      {
+        "key": "c",
+        "text": "Хайдеггер"
+      },
+      {
+        "key": "d",
+        "text": "Гегель"
+      },
+      {
+        "key": "e",
+        "text": "Т.Кун"
+      }
+    ],
+    "correctKey": "c",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Анаксимандр считал первоначалом «апейрон» — беспредельное и неопределённое вещество."
+  },
+  {
+    "id": "q_116",
+    "number": 116,
+    "level": 6,
+    "text": "В чем заключается, на ваш взгляд, философский подвиг Г. Гегеля?",
+    "options": [
+      {
+        "key": "a",
+        "text": "Развитие диалектического метода"
+      },
+      {
+        "key": "b",
+        "text": "Идеалистический подход к социально-экономическим процессам"
+      },
+      {
+        "key": "c",
+        "text": "Развитие методологии естествознания"
+      },
+      {
+        "key": "d",
+        "text": "Построение теоретической философии, как законченной системы"
+      },
+      {
+        "key": "e",
+        "text": "Развитие кантовского учения о бытии Бога"
+      }
+    ],
+    "correctKey": "e",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Экзистенциализм (философия существования) ставит в центр уникальное бытие человека в мире."
+  },
+  {
+    "id": "q_117",
+    "number": 117,
+    "level": 6,
+    "text": "Фалес, Анаксимен, Анаксимандр представляют школу:",
+    "options": [
+      {
+        "key": "a",
+        "text": "стоиков"
+      },
+      {
+        "key": "b",
+        "text": "милетскую"
+      },
+      {
+        "key": "c",
+        "text": "элеатов"
+      },
+      {
+        "key": "d",
+        "text": "киников"
+      },
+      {
+        "key": "e",
+        "text": "пифагорейцев"
+      }
+    ],
+    "correctKey": "c",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Эрнст Кассирер определил человека как «animal symbolicum» — символическое животное, создающее мир символических форм."
+  },
+  {
+    "id": "q_118",
+    "number": 118,
+    "level": 6,
+    "text": "Древнегреческий философ Пифагор утверждал:",
+    "options": [
+      {
+        "key": "a",
+        "text": "«Я знаю, что ничего не знаю»"
+      },
+      {
+        "key": "b",
+        "text": "«Познай самого себя»"
+      },
+      {
+        "key": "c",
+        "text": "«Война - отец всему и мать всему»"
+      },
+      {
+        "key": "d",
+        "text": "«Числу все вещи подобны»"
+      },
+      {
+        "key": "e",
+        "text": "«Все течет, все изменяется»"
+      }
+    ],
+    "correctKey": "e",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Жак Деррида разработал философию письма, текста и деконструкции («О грамматологии»)."
+  },
+  {
+    "id": "q_119",
+    "number": 119,
+    "level": 6,
+    "text": "Основатель гелиоцентрической системы мира, мыслитель эпохи Возрождения:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Коперник"
+      },
+      {
+        "key": "b",
+        "text": "Птолемей"
+      },
+      {
+        "key": "c",
+        "text": "Архимед"
+      },
+      {
+        "key": "d",
+        "text": "Галилей"
+      },
+      {
+        "key": "e",
+        "text": "Лаплас"
+      }
+    ],
+    "correctKey": "c",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Теорию бессознательного и толкование сновидений разработал Зигмунд Фрейд."
+  },
+  {
+    "id": "q_120",
+    "number": 120,
+    "level": 6,
+    "text": "Учение Фомы Аквинского и целое религиозно-философское направление, им созданное, называется:",
+    "options": [
+      {
+        "key": "a",
+        "text": "томизмом"
+      },
+      {
+        "key": "b",
+        "text": "иррационализмом"
+      },
+      {
+        "key": "c",
+        "text": "папизмом"
+      },
+      {
+        "key": "d",
+        "text": "августинизмом"
+      },
+      {
+        "key": "e",
+        "text": "атомизмом"
+      }
+    ],
+    "correctKey": "e",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "В книге «В потоке истории» базовыми общечеловеческими ценностями выделяются семья, дружба и мир."
+  },
+  {
+    "id": "q_121",
+    "number": 121,
+    "level": 7,
+    "text": "Укажите, как называется направление в теории познания 17-18 вв., признающее разум основой процесса познания:",
+    "options": [
+      {
+        "key": "a",
+        "text": "реализм"
+      },
+      {
+        "key": "b",
+        "text": "номинализм"
+      },
+      {
+        "key": "c",
+        "text": "эмпиризм"
+      },
+      {
+        "key": "d",
+        "text": "концептуализм"
+      },
+      {
+        "key": "e",
+        "text": "рационализм"
+      }
+    ],
+    "correctKey": "d",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Гносеология — философская дисциплина, исследующая природу, методы и границы познания."
+  },
+  {
+    "id": "q_122",
+    "number": 122,
+    "level": 7,
+    "text": "Представитель Нового времени, признававший одну субстанцию – Бога или природу:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Г. Лейбниц"
+      },
+      {
+        "key": "b",
+        "text": "Б.Спиноза"
+      },
+      {
+        "key": "c",
+        "text": "Фр. Бэкон"
+      },
+      {
+        "key": "d",
+        "text": "Р.Декарт"
+      },
+      {
+        "key": "e",
+        "text": "Дж. Локк"
+      }
+    ],
+    "correctKey": "a",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Априорное знание («a priori») — знание, предшествующее опыту и независимое от него."
+  },
+  {
+    "id": "q_123",
+    "number": 123,
+    "level": 7,
+    "text": "Представителем какого философского течения был Г. Гегель?",
+    "options": [
+      {
+        "key": "a",
+        "text": "объективного идеализма"
+      },
+      {
+        "key": "b",
+        "text": "материализма"
+      },
+      {
+        "key": "c",
+        "text": "агностицизма"
+      },
+      {
+        "key": "d",
+        "text": "позитивизма"
+      },
+      {
+        "key": "e",
+        "text": "номинализма"
+      }
+    ],
+    "correctKey": "e",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Аксиология (от греч. axios — ценный) — философское учение о ценностях."
+  },
+  {
+    "id": "q_124",
+    "number": 124,
+    "level": 7,
+    "text": "Три исторических типа мировоззрения:",
+    "options": [
+      {
+        "key": "a",
+        "text": "искусство, наука и политика"
+      },
+      {
+        "key": "b",
+        "text": "мораль, право и религия"
+      },
+      {
+        "key": "c",
+        "text": "миф, религия и философия"
+      },
+      {
+        "key": "d",
+        "text": "наука, право и политика"
+      },
+      {
+        "key": "e",
+        "text": "мораль, искусство и миф"
+      }
+    ],
+    "correctKey": "a",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Дедукция — логический вывод от общих положений к частным следствиям."
+  },
+  {
+    "id": "q_125",
+    "number": 125,
+    "level": 7,
+    "text": "В основе какого типа мировоззрения находиться воображение:",
+    "options": [
+      {
+        "key": "a",
+        "text": "обыденное"
+      },
+      {
+        "key": "b",
+        "text": "ненаучное"
+      },
+      {
+        "key": "c",
+        "text": "научное"
+      },
+      {
+        "key": "d",
+        "text": "мифологическое"
+      },
+      {
+        "key": "e",
+        "text": "религиозное"
+      }
+    ],
+    "correctKey": "e",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Концепцию «Осевого времени» разработал Карл Ясперс."
+  },
+  {
+    "id": "q_126",
+    "number": 126,
+    "level": 7,
+    "text": "Кто из нижеследующих философов отрицает, что мир познаваем:",
+    "options": [
+      {
+        "key": "a",
+        "text": "Л.Фейербах"
+      },
+      {
+        "key": "b",
+        "text": "Дж. Локк"
+      },
+      {
+        "key": "c",
+        "text": "Р. Декарт"
+      },
+      {
+        "key": "d",
+        "text": "И.Кант"
+      },
+      {
+        "key": "e",
+        "text": "Г. Гегель"
+      }
+    ],
+    "correctKey": "d",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Иммануил Кант отстаивал принципиальную непознаваемость «вещей в себе» (линия агностицизма)."
+  },
+  {
+    "id": "q_127",
+    "number": 127,
+    "level": 7,
+    "text": "Учение о красоте, о прекрасном в философии называется:",
+    "options": [
+      {
+        "key": "a",
+        "text": "гносеология"
+      },
+      {
+        "key": "b",
+        "text": "этика"
+      },
+      {
+        "key": "c",
+        "text": "социальная философия"
+      },
+      {
+        "key": "d",
+        "text": "эстетика"
+      },
+      {
+        "key": "e",
+        "text": "онтология"
+      }
+    ],
+    "correctKey": "d",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Эстетика — философская дисциплина о прекрасном и искусстве."
+  },
+  {
+    "id": "q_128",
+    "number": 128,
+    "level": 7,
+    "text": "Что можно отнести к основным признакам постиндустриального общества",
+    "options": [
+      {
+        "key": "a",
+        "text": "Информацию и знание"
+      },
+      {
+        "key": "b",
+        "text": "Землю и простые орудия труда"
+      },
+      {
+        "key": "c",
+        "text": "Знания и труд"
+      },
+      {
+        "key": "d",
+        "text": "Капитал и собственность"
+      },
+      {
+        "key": "e",
+        "text": "Машинное оборудование"
+      }
+    ],
+    "correctKey": "a",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Главным ресурсом и фактором развития постиндустриального общества являются информация и теоретическое знание."
+  },
+  {
+    "id": "q_129",
+    "number": 129,
+    "level": 7,
+    "text": "Термин «Глобальная деревня» ввел",
+    "options": [
+      {
+        "key": "a",
+        "text": "Ж. Лиотар"
+      },
+      {
+        "key": "b",
+        "text": "П. Фейерабенд"
+      },
+      {
+        "key": "c",
+        "text": "М. Маклюэн"
+      },
+      {
+        "key": "d",
+        "text": "О. Конт"
+      },
+      {
+        "key": "e",
+        "text": "Д. Бэлл"
+      }
+    ],
+    "correctKey": "c",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Метафору «глобальная деревня» ввёл канадский философ и исследователь медиа Маршалл Маклюэн."
+  },
+  {
+    "id": "q_130",
+    "number": 130,
+    "level": 7,
+    "text": "Поскольку истина не зависит от познающего субъекта, она:",
+    "options": [
+      {
+        "key": "a",
+        "text": "абсолютна"
+      },
+      {
+        "key": "b",
+        "text": "субъективна"
+      },
+      {
+        "key": "c",
+        "text": "объективна"
+      },
+      {
+        "key": "d",
+        "text": "абстрактна"
+      },
+      {
+        "key": "e",
+        "text": "критична"
+      }
+    ],
+    "correctKey": "c",
+    "confidence": "HIGH",
+    "needsReview": false,
+    "explanation": "Объективность истины означает, что её содержание не зависит от воли, желаний и мнений отдельного человека или человечества."
+  }
+];
+
+    const TOTAL_LEVELS = 7;
+    const QUESTIONS_PER_LEVEL = 20;
+    const STORAGE_KEY = "philosophy_trainer_exam_130_v1";
+    const THEMES = [
+      { id: "obsidian", label: "Обсидиан" },
+      { id: "sapphire", label: "Кибер-Сапфир" },
+      { id: "marble", label: "Светлый Мрамор" }
+    ];
+
+    /* =========================================================================
+       INTERACTIVE CONSTELLATION / NEURAL WEB CANVAS ENGINE
+       ========================================================================= */
+    (function initNeuralCanvas() {
+      const canvas = document.getElementById("neuralCanvas");
+      const ctx = canvas.getContext("2d");
+      let width = 0;
+      let height = 0;
+      let particles = [];
+      let pulses = [];
+      let webEnabled = true;
+
+      const mouse = {
+        x: null,
+        y: null,
+        radius: 175
+      };
+
+      function getThemeColors() {
+        const styles = getComputedStyle(document.body);
+        return {
+          primary: styles.getPropertyValue("--particle-rgb").trim() || "56, 189, 248",
+          gold: styles.getPropertyValue("--particle-gold-rgb").trim() || "245, 158, 11"
+        };
+      }
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        createParticles();
+      }
+
+      function createParticles() {
+        const area = width * height;
+        const count = Math.min(95, Math.max(36, Math.floor(area / 17000)));
+        particles = [];
+        for (let i = 0; i < count; i++) {
+          const isGold = i % 5 === 0;
+          particles.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.55,
+            vy: (Math.random() - 0.5) * 0.55,
+            r: isGold ? (Math.random() * 1.6 + 1.4) : (Math.random() * 1.4 + 1.0),
+            isGold
+          });
+        }
+      }
+
+      window.addEventListener("mousemove", (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      }, { passive: true });
+
+      window.addEventListener("touchmove", (e) => {
+        if (e.touches && e.touches[0]) {
+          mouse.x = e.touches[0].clientX;
+          mouse.y = e.touches[0].clientY;
+        }
+      }, { passive: true });
+
+      window.addEventListener("mouseleave", () => {
+        mouse.x = null;
+        mouse.y = null;
+      });
+
+      window.addEventListener("click", (e) => {
+        if (!webEnabled) return;
+        pulses.push({
+          x: e.clientX,
+          y: e.clientY,
+          r: 8,
+          maxR: 150,
+          alpha: 0.55
+        });
+      }, { passive: true });
+
+      window.addEventListener("resize", resize);
+
+      window.toggleWebAnimation = function () {
+        webEnabled = !webEnabled;
+        if (!webEnabled) {
+          ctx.clearRect(0, 0, width, height);
+        }
+        return webEnabled;
+      };
+
+      function animate() {
+        requestAnimationFrame(animate);
+        if (!webEnabled) return;
+
+        ctx.clearRect(0, 0, width, height);
+        const colors = getThemeColors();
+        const linkDist = 135;
+
+        // Draw click shockwave rings
+        for (let i = pulses.length - 1; i >= 0; i--) {
+          const p = pulses[i];
+          p.r += 3.6;
+          p.alpha *= 0.94;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(${colors.gold}, ${p.alpha})`;
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+          if (p.r >= p.maxR || p.alpha < 0.02) {
+            pulses.splice(i, 1);
+          }
+        }
+
+        // Update and draw nodes
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.x < 0 || p.x > width) p.vx *= -1;
+          if (p.y < 0 || p.y > height) p.vy *= -1;
+
+          // Subtle attraction/interaction with pointer
+          if (mouse.x !== null && mouse.y !== null) {
+            const dx = mouse.x - p.x;
+            const dy = mouse.y - p.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < mouse.radius && dist > 1) {
+              const force = (mouse.radius - dist) / mouse.radius;
+              p.x += (dx / dist) * force * 0.45;
+              p.y += (dy / dist) * force * 0.45;
+
+              // Draw luminous spiderweb thread to pointer
+              const lineAlpha = force * 0.58;
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(mouse.x, mouse.y);
+              ctx.strokeStyle = p.isGold
+                ? `rgba(${colors.gold}, ${lineAlpha})`
+                : `rgba(${colors.primary}, ${lineAlpha})`;
+              ctx.lineWidth = 1.1;
+              ctx.stroke();
+            }
+          }
+
+          // Node-to-node geometric web connections
+          for (let j = i + 1; j < particles.length; j++) {
+            const p2 = particles[j];
+            const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+            if (dist < linkDist) {
+              const alpha = (1 - dist / linkDist) * 0.24;
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.strokeStyle = `rgba(${colors.primary}, ${alpha})`;
+              ctx.lineWidth = 0.85;
+              ctx.stroke();
+            }
+          }
+
+          // Draw particle dot
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.isGold
+            ? `rgba(${colors.gold}, 0.85)`
+            : `rgba(${colors.primary}, 0.78)`;
+          ctx.fill();
+        }
+
+        // Subtle cursor node halo
+        if (mouse.x !== null && mouse.y !== null) {
+          const grad = ctx.createRadialGradient(mouse.x, mouse.y, 1, mouse.x, mouse.y, 38);
+          grad.addColorStop(0, `rgba(${colors.primary}, 0.28)`);
+          grad.addColorStop(1, `rgba(${colors.primary}, 0)`);
+          ctx.beginPath();
+          ctx.arc(mouse.x, mouse.y, 38, 0, Math.PI * 2);
+          ctx.fillStyle = grad;
+          ctx.fill();
+        }
+      }
+
+      resize();
+      animate();
+    })();
+
+    /* =========================================================================
+       STATE & PERSISTENCE
+       ========================================================================= */
+    function createDefaultState() {
+      const levels = {};
+      for (let i = 1; i <= TOTAL_LEVELS; i++) {
+        levels[String(i)] = {
+          unlocked: i === 1,
+          completed: false,
+          attempts: 0,
+          bestScore: 0,
+          lastScore: 0,
+          completedAt: null
+        };
+      }
+      return {
+        version: 2,
+        theme: "obsidian",
+        currentUnlockedLevel: 1,
+        levels,
+        wrongQuestionIds: [],
+        notes: {},
+        history: []
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        const base = createDefaultState();
+        if (parsed && typeof parsed === "object" && parsed.levels) {
+          for (let i = 1; i <= TOTAL_LEVELS; i++) {
+            const key = String(i);
+            if (parsed.levels[key]) {
+              base.levels[key] = {
+                unlocked: Boolean(parsed.levels[key].unlocked),
+                completed: Boolean(parsed.levels[key].completed),
+                attempts: Number(parsed.levels[key].attempts) || 0,
+                bestScore: Number(parsed.levels[key].bestScore) || 0,
+                lastScore: Number(parsed.levels[key].lastScore) || 0,
+                completedAt: parsed.levels[key].completedAt || null
+              };
+            }
+          }
+          base.levels["1"].unlocked = true;
+          let maxUnlocked = 1;
+          for (let i = 1; i <= TOTAL_LEVELS; i++) {
+            if (base.levels[String(i)].unlocked) maxUnlocked = i;
+          }
+          base.currentUnlockedLevel = maxUnlocked;
+          if (typeof parsed.theme === "string" && THEMES.some((t) => t.id === parsed.theme)) {
+            base.theme = parsed.theme;
+          }
+          if (Array.isArray(parsed.wrongQuestionIds)) {
+            base.wrongQuestionIds = [...new Set(parsed.wrongQuestionIds.filter((id) => QUESTIONS.some((q) => q.id === id)))];
+          }
+          if (parsed.notes && typeof parsed.notes === "object") {
+            base.notes = parsed.notes;
+          }
+          if (Array.isArray(parsed.history)) {
+            base.history = parsed.history.slice(-100);
+          }
+        }
+        return base;
+      } catch (e) {
+        return createDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        showToast("Не удалось сохранить прогресс в localStorage.");
+      }
+    }
+
+    function applyTheme(themeId) {
+      document.body.setAttribute("data-theme", themeId);
+      const found = THEMES.find((t) => t.id === themeId) || THEMES[0];
+      const btn = document.getElementById("btnThemeCycle");
+      if (btn) btn.innerHTML = `<span>Тема: ${found.label}</span>`;
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    let appState = loadState();
+    applyTheme(appState.theme);
+
+    let activeSession = null;
+    const OPTION_LABELS = ["A", "B", "C", "D", "E"];
+
+    /* =========================================================================
+       DOM REFERENCES
+       ========================================================================= */
+    const dashboardView = document.getElementById("dashboardView");
+    const knowledgeBaseView = document.getElementById("knowledgeBaseView");
+    const quizView = document.getElementById("quizView");
+    const resultView = document.getElementById("resultView");
+
+    const tabDashboard = document.getElementById("tabDashboard");
+    const tabKnowledgeBase = document.getElementById("tabKnowledgeBase");
+
+    const statsGrid = document.getElementById("statsGrid");
+    const levelsGrid = document.getElementById("levelsGrid");
+    const btnStartMistakes = document.getElementById("btnStartMistakes");
+    const mistakesModeDesc = document.getElementById("mistakesModeDesc");
+
+    const quizLevelBadge = document.getElementById("quizLevelBadge");
+    const quizProgressBadge = document.getElementById("quizProgressBadge");
+    const quizAttemptBadge = document.getElementById("quizAttemptBadge");
+    const quizScoreBadge = document.getElementById("quizScoreBadge");
+    const segmentedTrack = document.getElementById("segmentedTrack");
+    const questionOrigNum = document.getElementById("questionOrigNum");
+    const questionStreakInfo = document.getElementById("questionStreakInfo");
+    const questionText = document.getElementById("questionText");
+    const optionsList = document.getElementById("optionsList");
+    const feedbackBox = document.getElementById("feedbackBox");
+    const btnNextQuestion = document.getElementById("btnNextQuestion");
+
+    const resultTitle = document.getElementById("resultTitle");
+    const resultBanner = document.getElementById("resultBanner");
+    const resultSummaryGrid = document.getElementById("resultSummaryGrid");
+    const btnRepeatLevel = document.getElementById("btnRepeatLevel");
+    const btnNextLevel = document.getElementById("btnNextLevel");
+
+    const kbSearchInput = document.getElementById("kbSearchInput");
+    const kbLevelFilter = document.getElementById("kbLevelFilter");
+    const kbStatusFilter = document.getElementById("kbStatusFilter");
+    const kbList = document.getElementById("kbList");
+    const kbCountBadge = document.getElementById("kbCountBadge");
+
+    const confirmModal = document.getElementById("confirmModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalText = document.getElementById("modalText");
+    const modalCancelBtn = document.getElementById("modalCancelBtn");
+    const modalConfirmBtn = document.getElementById("modalConfirmBtn");
+    const toastEl = document.getElementById("toast");
+
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 3000);
+    }
+
+    function openConfirmModal(title, text, onConfirm) {
+      modalTitle.textContent = title;
+      modalText.textContent = text;
+      confirmModal.classList.remove("hidden");
+
+      const cleanup = () => {
+        confirmModal.classList.add("hidden");
+        modalCancelBtn.onclick = null;
+        modalConfirmBtn.onclick = null;
+      };
+
+      modalCancelBtn.onclick = cleanup;
+      modalConfirmBtn.onclick = () => {
+        cleanup();
+        onConfirm();
+      };
+    }
+
+    function showView(viewName) {
+      dashboardView.classList.add("hidden");
+      knowledgeBaseView.classList.add("hidden");
+      quizView.classList.add("hidden");
+      resultView.classList.add("hidden");
+
+      tabDashboard.classList.remove("active-tab");
+      tabKnowledgeBase.classList.remove("active-tab");
+
+      if (viewName === "dashboard") {
+        dashboardView.classList.remove("hidden");
+        tabDashboard.classList.add("active-tab");
+        renderDashboard();
+      } else if (viewName === "kb") {
+        knowledgeBaseView.classList.remove("hidden");
+        tabKnowledgeBase.classList.add("active-tab");
+        renderKnowledgeBase();
+      } else if (viewName === "quiz") {
+        quizView.classList.remove("hidden");
+      } else if (viewName === "result") {
+        resultView.classList.remove("hidden");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* =========================================================================
+       DASHBOARD RENDERING
+       ========================================================================= */
+    function renderDashboard() {
+      let completedCount = 0;
+      let totalAttempts = 0;
+      for (let i = 1; i <= TOTAL_LEVELS; i++) {
+        const lvl = appState.levels[String(i)];
+        if (lvl.completed) completedCount++;
+        totalAttempts += lvl.attempts;
+      }
+
+      const percent = Math.round((completedCount / TOTAL_LEVELS) * 100);
+      const mistakesCount = appState.wrongQuestionIds.length;
+      const notesCount = Object.keys(appState.notes).filter((k) => appState.notes[k] && appState.notes[k].trim()).length;
+
+      statsGrid.innerHTML = `
+        <div class="stat-card">
+          <div class="stat-label">Пройдено уровней</div>
+          <div class="stat-value">${completedCount} / ${TOTAL_LEVELS}</div>
+          <div class="stat-sub">Общий прогресс: ${percent}%</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Освоено вопросов</div>
+          <div class="stat-value">${QUESTIONS.filter(q => appState.levels[String(q.level)] && appState.levels[String(q.level)].completed).length} / ${QUESTIONS.length}</div>
+          <div class="stat-sub">Экзаменационная база: 130 вопросов (7 уровней)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Текущий рубеж</div>
+          <div class="stat-value">Уровень ${appState.currentUnlockedLevel}</div>
+          <div class="stat-sub">Всего попыток: ${totalAttempts}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Ошибки и заметки</div>
+          <div class="stat-value">${mistakesCount} / ${notesCount}</div>
+          <div class="stat-sub">Ошибок в работе / личных заметок</div>
+        </div>
+      `;
+
+      btnStartMistakes.textContent = `Повторить ошибки (${mistakesCount})`;
+      btnStartMistakes.disabled = mistakesCount === 0;
+      mistakesModeDesc.textContent = mistakesCount > 0
+        ? `В списке повторения сейчас ${mistakesCount} вопросов. Верный ответ убирает вопрос из списка ошибок.`
+        : "Ошибок пока нет — отличный результат! Все сложные вопросы проработаны.";
+
+      levelsGrid.innerHTML = "";
+      for (let i = 1; i <= TOTAL_LEVELS; i++) {
+        const lvl = appState.levels[String(i)];
+        const startNum = (i - 1) * QUESTIONS_PER_LEVEL + 1;
+        const endNum = Math.min(i * QUESTIONS_PER_LEVEL, QUESTIONS.length);
+
+        let cardClass = "level-card ";
+        let badgeHtml = "";
+        if (lvl.completed) {
+          cardClass += "completed";
+          badgeHtml = `<span class="badge badge-completed">Пройден</span>`;
+        } else if (lvl.unlocked) {
+          cardClass += "unlocked";
+          badgeHtml = `<span class="badge badge-unlocked">Открыт</span>`;
+        } else {
+          cardClass += "locked";
+          badgeHtml = `<span class="badge badge-locked">Закрыт</span>`;
+        }
+
+        const lvlTarget = endNum - startNum + 1;
+        const btnLabel = lvl.completed ? `Закрепить (${lvlTarget}/${lvlTarget})` : "Начать уровень";
+        const card = document.createElement("div");
+        card.className = cardClass;
+        card.innerHTML = `
+          <div>
+            <div class="level-header">
+              <span class="level-num">УРОВЕНЬ ${String(i).padStart(2, "0")}</span>
+              ${badgeHtml}
+            </div>
+            <div class="level-meta">Вопросы №${startNum}–${endNum}</div>
+            <div class="level-meta">Попыток: ${lvl.attempts} • Рекорд: ${lvl.bestScore}/${endNum - startNum + 1}</div>
+          </div>
+          <div>
+            <button class="btn ${lvl.unlocked && !lvl.completed ? "btn-primary" : ""}" style="width:100%;" type="button" ${lvl.unlocked ? "" : "disabled"}>
+              ${lvl.unlocked ? btnLabel : "Недоступен"}
+            </button>
+          </div>
+        `;
+
+        if (lvl.unlocked) {
+          card.querySelector("button").addEventListener("click", () => startLevel(i));
+        }
+        levelsGrid.appendChild(card);
+      }
+    }
+
+    /* =========================================================================
+       QUIZ SESSION ENGINE (LEVEL / MARATHON / MISTAKES)
+       ========================================================================= */
+    function buildPreparedQuestions(rawList) {
+      return shuffleArray(rawList).map((q) => ({
+        ...q,
+        shuffledOptions: shuffleArray(q.options)
+      }));
+    }
+
+    function startLevel(levelNum) {
+      const lvl = appState.levels[String(levelNum)];
+      if (!lvl || !lvl.unlocked) return;
+
+      lvl.attempts += 1;
+      saveState();
+
+      const levelQuestions = QUESTIONS.filter((q) => q.level === levelNum);
+      activeSession = {
+        mode: "level",
+        title: `Уровень ${levelNum}`,
+        levelNum,
+        attemptNumber: lvl.attempts,
+        questions: buildPreparedQuestions(levelQuestions),
+        currentIndex: 0,
+        correctCount: 0,
+        streak: 0,
+        stepStatuses: new Array(levelQuestions.length).fill("pending"),
+        answeredCurrent: false
+      };
+
+      showView("quiz");
+      renderCurrentQuestion();
+    }
+
+    function startMarathon() {
+      const sample = shuffleArray(QUESTIONS).slice(0, 20);
+      activeSession = {
+        mode: "marathon",
+        title: "Блиц-марафон",
+        levelNum: null,
+        attemptNumber: 1,
+        questions: buildPreparedQuestions(sample),
+        currentIndex: 0,
+        correctCount: 0,
+        streak: 0,
+        stepStatuses: new Array(sample.length).fill("pending"),
+        answeredCurrent: false
+      };
+
+      showView("quiz");
+      renderCurrentQuestion();
+    }
+
+    function startMistakesMode() {
+      const mistakeQuestions = QUESTIONS.filter((q) => appState.wrongQuestionIds.includes(q.id));
+      if (mistakeQuestions.length === 0) {
+        showToast("Нет вопросов с ошибками для повторения.");
+        return;
+      }
+
+      activeSession = {
+        mode: "mistakes",
+        title: "Работа над ошибками",
+        levelNum: null,
+        attemptNumber: 1,
+        questions: buildPreparedQuestions(mistakeQuestions),
+        currentIndex: 0,
+        correctCount: 0,
+        streak: 0,
+        stepStatuses: new Array(mistakeQuestions.length).fill("pending"),
+        answeredCurrent: false
+      };
+
+      showView("quiz");
+      renderCurrentQuestion();
+    }
+
+    function renderSegmentedTrack() {
+      const total = activeSession.questions.length;
+      segmentedTrack.style.gridTemplateColumns = `repeat(${total}, 1fr)`;
+      segmentedTrack.innerHTML = "";
+      for (let i = 0; i < total; i++) {
+        const seg = document.createElement("div");
+        seg.className = "segment";
+        if (i === activeSession.currentIndex) {
+          seg.classList.add("current");
+        } else if (activeSession.stepStatuses[i] === "ok") {
+          seg.classList.add("ok");
+        } else if (activeSession.stepStatuses[i] === "err") {
+          seg.classList.add("err");
+        }
+        segmentedTrack.appendChild(seg);
+      }
+    }
+
+    function renderCurrentQuestion() {
+      const total = activeSession.questions.length;
+      const idx = activeSession.currentIndex;
+      const q = activeSession.questions[idx];
+
+      quizLevelBadge.textContent = activeSession.title;
+      quizProgressBadge.textContent = `Вопрос ${idx + 1} из ${total}`;
+      quizAttemptBadge.textContent = activeSession.mode === "level"
+        ? `Попытка №${activeSession.attemptNumber}`
+        : `Режим практики`;
+      quizScoreBadge.textContent = `Верно: ${activeSession.correctCount}`;
+
+      questionOrigNum.textContent = `Базовый номер: №${q.number} (Уровень ${q.level})`;
+      questionStreakInfo.textContent = `Серия без ошибок: ${activeSession.streak}`;
+      questionText.textContent = q.text;
+
+      renderSegmentedTrack();
+
+      feedbackBox.classList.add("hidden");
+      feedbackBox.className = "feedback-box hidden";
+      feedbackBox.innerHTML = "";
+      btnNextQuestion.classList.add("hidden");
+      activeSession.answeredCurrent = false;
+
+      optionsList.innerHTML = "";
+      q.shuffledOptions.forEach((opt, optIdx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-card";
+        btn.dataset.key = opt.key;
+        btn.dataset.idx = String(optIdx);
+
+        const labelSpan = document.createElement("span");
+        labelSpan.className = "option-key";
+        labelSpan.textContent = OPTION_LABELS[optIdx] || String(optIdx + 1);
+
+        const textSpan = document.createElement("span");
+        textSpan.textContent = opt.text;
+
+        btn.appendChild(labelSpan);
+        btn.appendChild(textSpan);
+        btn.addEventListener("click", () => handleSelectOption(opt.key));
+        optionsList.appendChild(btn);
+      });
+    }
+
+    function handleSelectOption(selectedKey) {
+      if (!activeSession || activeSession.answeredCurrent) return;
+      activeSession.answeredCurrent = true;
+
+      const idx = activeSession.currentIndex;
+      const q = activeSession.questions[idx];
+      const isCorrect = selectedKey === q.correctKey;
+
+      if (isCorrect) {
+        activeSession.correctCount += 1;
+        activeSession.streak += 1;
+        activeSession.stepStatuses[idx] = "ok";
+        // Remove from wrong list if answered correctly
+        appState.wrongQuestionIds = appState.wrongQuestionIds.filter((id) => id !== q.id);
+      } else {
+        activeSession.streak = 0;
+        activeSession.stepStatuses[idx] = "err";
+        if (!appState.wrongQuestionIds.includes(q.id)) {
+          appState.wrongQuestionIds.push(q.id);
+        }
+      }
+      saveState();
+
+      quizScoreBadge.textContent = `Верно: ${activeSession.correctCount}`;
+      questionStreakInfo.textContent = `Серия без ошибок: ${activeSession.streak}`;
+      renderSegmentedTrack();
+
+      const buttons = optionsList.querySelectorAll(".option-card");
+      let correctOptText = "";
+      let correctOptLabel = "";
+
+      buttons.forEach((btn, optIdx) => {
+        btn.disabled = true;
+        const key = btn.dataset.key;
+        if (key === q.correctKey) {
+          btn.classList.add("correct");
+          correctOptLabel = OPTION_LABELS[optIdx] || "";
+          const found = q.shuffledOptions.find((o) => o.key === key);
+          correctOptText = found ? found.text : "";
+        } else if (key === selectedKey && !isCorrect) {
+          btn.classList.add("incorrect");
+        }
+      });
+
+      const existingNote = appState.notes[q.id] || "";
+      feedbackBox.classList.remove("hidden");
+      feedbackBox.className = `feedback-box ${isCorrect ? "correct" : "incorrect"}`;
+
+      feedbackBox.innerHTML = `
+        <div class="feedback-heading">
+          ${isCorrect ? "✓ Верный ответ" : "✕ Неверный ответ"}
+        </div>
+        ${!isCorrect ? `<div class="feedback-detail"><strong>Правильный вариант (${correctOptLabel}):</strong> ${escapeHtml(correctOptText)}</div>` : ""}
+        <div class="feedback-detail"><strong>Философское пояснение:</strong> ${escapeHtml(q.explanation)}</div>
+        ${q.needsReview ? `<div class="review-flag">Примечание: вопрос помечен в базе для дополнительной сверки с конспектом.</div>` : ""}
+        <div class="note-editor-box">
+          <label class="note-label" for="personalNoteField">Личная заметка / ассоциация к вопросу №${q.number} (сохраняется автоматически):</label>
+          <textarea id="personalNoteField" class="note-input" placeholder="Запишите свою шпаргалку или ключевую мысль...">${escapeHtml(existingNote)}</textarea>
+        </div>
+      `;
+
+      const noteField = document.getElementById("personalNoteField");
+      if (noteField) {
+        noteField.addEventListener("input", (e) => {
+          const val = e.target.value;
+          if (val.trim()) {
+            appState.notes[q.id] = val;
+          } else {
+            delete appState.notes[q.id];
+          }
+          saveState();
+        });
+      }
+
+      const isLast = activeSession.currentIndex >= activeSession.questions.length - 1;
+      btnNextQuestion.textContent = isLast ? "Завершить и посмотреть итоги" : "Следующий вопрос";
+      btnNextQuestion.classList.remove("hidden");
+    }
+
+    function handleNextQuestion() {
+      if (!activeSession || !activeSession.answeredCurrent) return;
+      if (activeSession.currentIndex < activeSession.questions.length - 1) {
+        activeSession.currentIndex += 1;
+        renderCurrentQuestion();
+      } else {
+        finishSession();
+      }
+    }
+
+    function finishSession() {
+      const total = activeSession.questions.length;
+      const score = activeSession.correctCount;
+      const mode = activeSession.mode;
+      const levelNum = activeSession.levelNum;
+
+      appState.history.push({
+        mode,
+        level: levelNum,
+        score,
+        total,
+        passed: score === total,
+        timestamp: new Date().toISOString()
+      });
+
+      if (mode === "level") {
+        const lvl = appState.levels[String(levelNum)];
+        const passed = score === total;
+
+        lvl.lastScore = score;
+        if (score > lvl.bestScore) {
+          lvl.bestScore = score;
+        }
+
+        if (passed) {
+          lvl.completed = true;
+          if (!lvl.completedAt) {
+            lvl.completedAt = new Date().toISOString();
+          }
+          if (levelNum < TOTAL_LEVELS) {
+            const nextLvl = appState.levels[String(levelNum + 1)];
+            nextLvl.unlocked = true;
+            if (levelNum + 1 > appState.currentUnlockedLevel) {
+              appState.currentUnlockedLevel = levelNum + 1;
+            }
+          }
+        }
+        saveState();
+
+        resultTitle.textContent = `Уровень ${levelNum}: итоги попытки №${activeSession.attemptNumber}`;
+        if (passed) {
+          resultBanner.className = "result-banner pass";
+          resultBanner.textContent = levelNum < TOTAL_LEVELS
+            ? `Блестяще! Вы ответили верно на ${total} из ${total} вопросов. Уровень ${levelNum} пройден, открыт Уровень ${levelNum + 1}.`
+            : `Поздравляем! Вы ответили верно на ${total} из ${total} вопросов и полностью завершили все 7 уровней экзаменационной базы по философии!`;
+        } else {
+          resultBanner.className = "result-banner fail";
+          resultBanner.textContent = `Результат: ${score} из ${total}. Для открытия следующего уровня необходимо ответить правильно на все ${total} вопросов за одну попытку.`;
+        }
+
+        resultSummaryGrid.innerHTML = `
+          <div class="stat-card">
+            <div class="stat-label">Результат попытки</div>
+            <div class="stat-value">${score} / ${total}</div>
+            <div class="stat-sub">Ошибок: ${total - score}</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Рекорд уровня</div>
+            <div class="stat-value">${lvl.bestScore} / ${total}</div>
+            <div class="stat-sub">Попыток: ${lvl.attempts}</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Статус уровня</div>
+            <div class="stat-value">${lvl.completed ? "Пройден" : "Не пройден"}</div>
+            <div class="stat-sub">${lvl.completed ? "Доступен переход дальше" : "Требуется ${total}/${total}"}</div>
+          </div>
+        `;
+
+        btnRepeatLevel.textContent = `Повторить уровень ${levelNum}`;
+        btnRepeatLevel.onclick = () => startLevel(levelNum);
+
+        if (passed && levelNum < TOTAL_LEVELS) {
+          btnNextLevel.classList.remove("hidden");
+          btnNextLevel.textContent = `Перейти к уровню ${levelNum + 1}`;
+          btnNextLevel.onclick = () => startLevel(levelNum + 1);
+        } else {
+          btnNextLevel.classList.add("hidden");
+        }
+      } else {
+        saveState();
+        const isPerfect = score === total;
+        resultTitle.textContent = `${activeSession.title}: итоги сессии`;
+        resultBanner.className = `result-banner ${isPerfect ? "pass" : "fail"}`;
+        resultBanner.textContent = isPerfect
+          ? `Идеальный результат: ${score} из ${total} верных ответов!`
+          : `Сессия завершена: ${score} из ${total} верных ответов. Ошибочные вопросы добавлены в раздел «Работа над ошибками».`;
+
+        resultSummaryGrid.innerHTML = `
+          <div class="stat-card">
+            <div class="stat-label">Верных ответов</div>
+            <div class="stat-value">${score} / ${total}</div>
+            <div class="stat-sub">Точность: ${Math.round((score / total) * 100)}%</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Осталось ошибок в базе</div>
+            <div class="stat-value">${appState.wrongQuestionIds.length}</div>
+            <div class="stat-sub">Вопросов для повторения</div>
+          </div>
+        `;
+
+        btnRepeatLevel.textContent = mode === "marathon" ? "Новый блиц-марафон" : "Повторить оставшиеся ошибки";
+        btnRepeatLevel.onclick = () => (mode === "marathon" ? startMarathon() : startMistakesMode());
+        btnNextLevel.classList.add("hidden");
+      }
+
+      showView("result");
+    }
+
+    /* =========================================================================
+       KNOWLEDGE BASE / SEARCH VIEW
+       ========================================================================= */
+    function initKnowledgeBaseFilters() {
+      for (let i = 1; i <= TOTAL_LEVELS; i++) {
+        const opt = document.createElement("option");
+        opt.value = String(i);
+        opt.textContent = `Уровень ${i} (№${(i - 1) * 20 + 1}–${Math.min(i * 20, QUESTIONS.length)})`;
+        kbLevelFilter.appendChild(opt);
+      }
+    }
+
+    function renderKnowledgeBase() {
+      const query = kbSearchInput.value.trim().toLowerCase();
+      const lvlVal = kbLevelFilter.value;
+      const statusVal = kbStatusFilter.value;
+
+      const filtered = QUESTIONS.filter((q) => {
+        if (lvlVal !== "all" && String(q.level) !== lvlVal) return false;
+        if (statusVal === "mistakes" && !appState.wrongQuestionIds.includes(q.id)) return false;
+        if (statusVal === "notes" && !(appState.notes[q.id] && appState.notes[q.id].trim())) return false;
+
+        if (!query) return true;
+        const correctOpt = q.options.find((o) => o.key === q.correctKey);
+        const note = appState.notes[q.id] || "";
+        const haystack = [
+          String(q.number),
+          q.text,
+          correctOpt ? correctOpt.text : "",
+          q.explanation,
+          note
+        ].join(" ").toLowerCase();
+
+        return haystack.includes(query);
+      });
+
+      kbCountBadge.textContent = `Найдено: ${filtered.length} из ${QUESTIONS.length}`;
+      kbList.innerHTML = "";
+
+      if (filtered.length === 0) {
+        kbList.innerHTML = `<div class="kb-item"><div class="kb-exp">По вашему запросу ничего не найдено. Попробуйте изменить поисковую фразу или фильтры.</div></div>`;
+        return;
+      }
+
+      filtered.forEach((q) => {
+        const correctOpt = q.options.find((o) => o.key === q.correctKey);
+        const isMistake = appState.wrongQuestionIds.includes(q.id);
+        const note = appState.notes[q.id] || "";
+
+        const item = document.createElement("div");
+        item.className = "kb-item";
+        item.innerHTML = `
+          <div class="kb-item-head">
+            <span>Вопрос №${q.number} • Уровень ${q.level}</span>
+            <span>${isMistake ? "⚠ В списке ошибок" : "✓ В базе"}</span>
+          </div>
+          <div class="kb-q">${escapeHtml(q.text)}</div>
+          <div class="kb-ans">Ответ: ${escapeHtml(correctOpt ? correctOpt.text : "")}</div>
+          <div class="kb-exp">${escapeHtml(q.explanation)}</div>
+          ${note ? `<div class="review-flag" style="margin-top:8px;">Заметка: ${escapeHtml(note)}</div>` : ""}
+        `;
+        kbList.appendChild(item);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /* =========================================================================
+       EXPORT / IMPORT / RESET
+       ========================================================================= */
+    function exportProgressJson() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        app: "SOPHIA Philosophy Trainer",
+        totalQuestions: QUESTIONS.length,
+        totalLevels: TOTAL_LEVELS,
+        state: appState
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `sophia_philosophy_progress_${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Прогресс и заметки экспортированы в JSON.");
+    }
+
+    function handleImportFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(String(e.target.result));
+          const incomingState = parsed && parsed.state ? parsed.state : parsed;
+          if (!incomingState || !incomingState.levels) {
+            throw new Error("Некорректная структура JSON-файла.");
+          }
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(incomingState));
+          appState = loadState();
+          applyTheme(appState.theme);
+          activeSession = null;
+          showView("dashboard");
+          showToast("Прогресс и заметки успешно импортированы.");
+        } catch (err) {
+          showToast("Ошибка импорта: проверьте формат JSON-файла.");
+        } finally {
+          event.target.value = "";
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    /* =========================================================================
+       EVENT LISTENERS & KEYBOARD SHORTCUTS
+       ========================================================================= */
+    document.getElementById("btnThemeCycle").addEventListener("click", () => {
+      const idx = THEMES.findIndex((t) => t.id === appState.theme);
+      const next = THEMES[(idx + 1) % THEMES.length];
+      appState.theme = next.id;
+      applyTheme(next.id);
+      saveState();
+      showToast(`Активна тема: ${next.label}`);
+    });
+
+    document.getElementById("btnWebToggle").addEventListener("click", (e) => {
+      const active = window.toggleWebAnimation();
+      e.currentTarget.innerHTML = `<span>Паутина: ${active ? "Вкл" : "Выкл"}</span>`;
+    });
+
+    tabDashboard.addEventListener("click", () => {
+      activeSession = null;
+      showView("dashboard");
+    });
+
+    tabKnowledgeBase.addEventListener("click", () => {
+      activeSession = null;
+      showView("kb");
+    });
+
+    document.getElementById("btnStartMarathon").addEventListener("click", startMarathon);
+    btnStartMistakes.addEventListener("click", startMistakesMode);
+
+    document.getElementById("btnAbortToDashboard").addEventListener("click", () => {
+      openConfirmModal(
+        "Выйти из текущей сессии?",
+        "Текущая попытка не будет засчитана как пройденный уровень. Вы уверены?",
+        () => {
+          activeSession = null;
+          showView("dashboard");
+        }
+      );
+    });
+
+    btnNextQuestion.addEventListener("click", handleNextQuestion);
+
+    document.getElementById("btnBackToDashboardFromResult").addEventListener("click", () => {
+      activeSession = null;
+      showView("dashboard");
+    });
+
+    document.getElementById("btnExportJson").addEventListener("click", exportProgressJson);
+    const importFileInput = document.getElementById("importFileInput");
+    document.getElementById("btnImportJson").addEventListener("click", () => importFileInput.click());
+    importFileInput.addEventListener("change", handleImportFile);
+
+    document.getElementById("btnResetProgress").addEventListener("click", () => {
+      openConfirmModal(
+        "Сбросить весь прогресс?",
+        "Будут обнулены все пройденные уровни, статистика, список ошибок и личные заметки.",
+        () => {
+          const currentTheme = appState.theme;
+          appState = createDefaultState();
+          appState.theme = currentTheme;
+          saveState();
+          activeSession = null;
+          showView("dashboard");
+          showToast("Прогресс полностью сброшен.");
+        }
+      );
+    });
+
+    kbSearchInput.addEventListener("input", renderKnowledgeBase);
+    kbLevelFilter.addEventListener("change", renderKnowledgeBase);
+    kbStatusFilter.addEventListener("change", renderKnowledgeBase);
+
+    document.addEventListener("keydown", (e) => {
+      if (quizView.classList.contains("hidden") || !activeSession) return;
+      if (document.activeElement && document.activeElement.tagName === "TEXTAREA") return;
+
+      const key = e.key.toLowerCase();
+      if (!activeSession.answeredCurrent) {
+        const keyMap = { "1": 0, "a": 0, "2": 1, "b": 1, "3": 2, "c": 2, "4": 3, "d": 3, "5": 4, "e": 4 };
+        if (key in keyMap) {
+          const idx = keyMap[key];
+          const q = activeSession.questions[activeSession.currentIndex];
+          if (q && q.shuffledOptions[idx]) {
+            e.preventDefault();
+            handleSelectOption(q.shuffledOptions[idx].key);
+          }
+        }
+      } else if (key === "enter") {
+        e.preventDefault();
+        handleNextQuestion();
+      }
+    });
+
+    // Initial boot
+    initKnowledgeBaseFilters();
+    renderDashboard();
+  </script>
+</body>
+</html>
